@@ -25,6 +25,8 @@ bld/
 *.cache
 *.env
 .env
+.env.k8s
+/backups/
 appsettings.Local.json
 appsettings.*.Local.json
 docker-compose.override.yml
