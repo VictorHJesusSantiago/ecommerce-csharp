@@ -12,6 +12,7 @@ using Ecommerce.Application.DTOs.CMS;
 using Ecommerce.Application.DTOs.Report;
 using Ecommerce.Application.DTOs.Search;
 using Ecommerce.Application.Wrappers;
+using Ecommerce.Application.Interfaces;
 
 namespace Ecommerce.Application.Handlers;
 

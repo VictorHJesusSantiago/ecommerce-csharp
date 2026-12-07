@@ -6,6 +6,7 @@ using Ecommerce.Application.DTOs.Cart;
 using Ecommerce.Application.DTOs.Review;
 using Ecommerce.Application.DTOs.Marketing;
 using Ecommerce.Application.DTOs.Catalog;
+using Ecommerce.Application.DTOs.Payment;
 using Ecommerce.Application.DTOs.Inventory;
 using Ecommerce.Application.DTOs.Notification;
 using Ecommerce.Application.DTOs.CMS;
@@ -17,113 +18,57 @@ namespace Ecommerce.Application.Handlers;
 
 public class ProcessPaymentHandler : IRequestHandler<ProcessPaymentCommand, ApiResponse<PaymentDto>>
 {
-    public async Task<ApiResponse<PaymentDto>> Handle(ProcessPaymentCommand request, CancellationToken ct)
+    public Task<ApiResponse<PaymentDto>> Handle(ProcessPaymentCommand request, CancellationToken ct)
     {
-        return ApiResponse<PaymentDto>.SuccessResponse(new PaymentDto
-        {
-            Id = Guid.NewGuid(),
-            OrderId = request.Request.OrderId,
-            Amount = request.Request.Amount,
-            Currency = request.Request.Currency,
-            PaymentMethod = request.Request.PaymentMethod,
-            Status = "Completed",
-            TransactionId = $"txn_{Guid.NewGuid():N}",
-            IsSuccessful = true,
-            ProcessedAt = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow
-        }, "Payment processed successfully");
+        return Task.FromResult(ApiResponse<PaymentDto>.FailResponse("Payment processing is not configured.", 501));
     }
 }
 
 public class ProcessRefundHandler : IRequestHandler<ProcessRefundCommand, ApiResponse<RefundDto>>
 {
-    public async Task<ApiResponse<RefundDto>> Handle(ProcessRefundCommand request, CancellationToken ct)
+    public Task<ApiResponse<RefundDto>> Handle(ProcessRefundCommand request, CancellationToken ct)
     {
-        return ApiResponse<RefundDto>.SuccessResponse(new RefundDto
-        {
-            Id = Guid.NewGuid(),
-            PaymentId = request.Request.PaymentId,
-            Amount = request.Request.Amount ?? 0,
-            Status = "Completed",
-            Reason = request.Request.Reason,
-            IsSuccessful = true,
-            ProcessedAt = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow
-        }, "Refund processed successfully");
+        return Task.FromResult(ApiResponse<RefundDto>.FailResponse("Refund processing is not configured.", 501));
     }
 }
 
 public class GetPaymentByIdHandler : IRequestHandler<GetPaymentByIdQuery, ApiResponse<PaymentDto>>
 {
-    public async Task<ApiResponse<PaymentDto>> Handle(GetPaymentByIdQuery request, CancellationToken ct)
+    public Task<ApiResponse<PaymentDto>> Handle(GetPaymentByIdQuery request, CancellationToken ct)
     {
-        return ApiResponse<PaymentDto>.SuccessResponse(new PaymentDto
-        {
-            Id = request.Id,
-            OrderId = Guid.NewGuid(),
-            Amount = 99.99m,
-            Currency = "USD",
-            PaymentMethod = "CreditCard",
-            Status = "Completed",
-            IsSuccessful = true,
-            ProcessedAt = DateTime.UtcNow,
-            CreatedAt = DateTime.UtcNow
-        });
+        return Task.FromResult(ApiResponse<PaymentDto>.FailResponse("Payment lookup is not configured.", 501));
     }
 }
 
 public class GetPaymentByOrderIdHandler : IRequestHandler<GetPaymentByOrderIdQuery, ApiResponse<List<PaymentDto>>>
 {
-    public async Task<ApiResponse<List<PaymentDto>>> Handle(GetPaymentByOrderIdQuery request, CancellationToken ct)
+    public Task<ApiResponse<List<PaymentDto>>> Handle(GetPaymentByOrderIdQuery request, CancellationToken ct)
     {
-        return ApiResponse<List<PaymentDto>>.SuccessResponse([]);
+        return Task.FromResult(ApiResponse<List<PaymentDto>>.FailResponse("Payment lookup is not configured.", 501));
     }
 }
 
 public class CreatePaymentIntentHandler : IRequestHandler<CreatePaymentIntentCommand, ApiResponse<PaymentIntentDto>>
 {
-    public async Task<ApiResponse<PaymentIntentDto>> Handle(CreatePaymentIntentCommand request, CancellationToken ct)
+    public Task<ApiResponse<PaymentIntentDto>> Handle(CreatePaymentIntentCommand request, CancellationToken ct)
     {
-        return ApiResponse<PaymentIntentDto>.SuccessResponse(new PaymentIntentDto
-        {
-            Id = $"pi_{Guid.NewGuid():N}",
-            ClientSecret = $"pi_{Guid.NewGuid():N}_secret_{Guid.NewGuid():N}",
-            Amount = request.Amount,
-            Currency = request.Currency,
-            Status = "requires_payment_method",
-            CreatedAt = DateTime.UtcNow,
-            ExpiresAt = DateTime.UtcNow.AddMinutes(30)
-        });
+        return Task.FromResult(ApiResponse<PaymentIntentDto>.FailResponse("Payment intent creation is not configured.", 501));
     }
 }
 
 public class HandlePaymentWebhookHandler : IRequestHandler<HandlePaymentWebhookCommand, ApiResponse>
 {
-    public async Task<ApiResponse> Handle(HandlePaymentWebhookCommand request, CancellationToken ct)
+    public Task<ApiResponse> Handle(HandlePaymentWebhookCommand request, CancellationToken ct)
     {
-        return ApiResponse.SuccessResponse("Webhook processed successfully");
+        return Task.FromResult(ApiResponse.FailResponse("Payment webhook verification is not configured.", 501));
     }
 }
 
 public class GetPaymentSettingsHandler : IRequestHandler<GetPaymentSettingsQuery, ApiResponse<PaymentSettingsDto>>
 {
-    public async Task<ApiResponse<PaymentSettingsDto>> Handle(GetPaymentSettingsQuery request, CancellationToken ct)
+    public Task<ApiResponse<PaymentSettingsDto>> Handle(GetPaymentSettingsQuery request, CancellationToken ct)
     {
-        return ApiResponse<PaymentSettingsDto>.SuccessResponse(new PaymentSettingsDto
-        {
-            SupportedMethods =
-            [
-                new() { Code = "credit_card", Name = "Credit Card", IsEnabled = true },
-                new() { Code = "paypal", Name = "PayPal", IsEnabled = true },
-                new() { Code = "apple_pay", Name = "Apple Pay", IsEnabled = false },
-                new() { Code = "google_pay", Name = "Google Pay", IsEnabled = false }
-            ],
-            DefaultCurrency = "USD",
-            MinimumAmount = 0.50m,
-            MaximumAmount = 99999.99m,
-            IsTestMode = true,
-            SupportedCurrencies = ["USD", "EUR", "GBP"]
-        });
+        return Task.FromResult(ApiResponse<PaymentSettingsDto>.FailResponse("Payment settings are not configured.", 501));
     }
 }
 

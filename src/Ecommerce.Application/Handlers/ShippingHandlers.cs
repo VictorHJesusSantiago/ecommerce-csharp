@@ -18,125 +18,65 @@ namespace Ecommerce.Application.Handlers;
 
 public class GetShipmentsByOrderHandler : IRequestHandler<GetShipmentsByOrderQuery, ApiResponse<List<ShipmentDto>>>
 {
-    public async Task<ApiResponse<List<ShipmentDto>>> Handle(GetShipmentsByOrderQuery request, CancellationToken ct)
+    public Task<ApiResponse<List<ShipmentDto>>> Handle(GetShipmentsByOrderQuery request, CancellationToken ct)
     {
-        return ApiResponse<List<ShipmentDto>>.SuccessResponse([]);
+        return Task.FromResult(ApiResponse<List<ShipmentDto>>.FailResponse("Shipment lookup is not configured.", 501));
     }
 }
 
 public class CreateShipmentHandler : IRequestHandler<CreateShipmentCommand, ApiResponse<ShipmentDto>>
 {
-    public async Task<ApiResponse<ShipmentDto>> Handle(CreateShipmentCommand request, CancellationToken ct)
+    public Task<ApiResponse<ShipmentDto>> Handle(CreateShipmentCommand request, CancellationToken ct)
     {
-        return ApiResponse<ShipmentDto>.SuccessResponse(new ShipmentDto
-        {
-            Id = Guid.NewGuid(),
-            OrderId = request.Request.OrderId,
-            TrackingNumber = $"1Z{Guid.NewGuid():N}"[..18],
-            Carrier = request.Request.Carrier,
-            Status = "Created",
-            Weight = request.Request.Weight,
-            ShippingCost = 9.99m,
-            CreatedAt = DateTime.UtcNow
-        }, "Shipment created successfully");
+        return Task.FromResult(ApiResponse<ShipmentDto>.FailResponse("Shipment creation is not configured.", 501));
     }
 }
 
 public class TrackShipmentHandler : IRequestHandler<TrackShipmentQuery, ApiResponse<TrackShipmentResponse>>
 {
-    public async Task<ApiResponse<TrackShipmentResponse>> Handle(TrackShipmentQuery request, CancellationToken ct)
+    public Task<ApiResponse<TrackShipmentResponse>> Handle(TrackShipmentQuery request, CancellationToken ct)
     {
-        return ApiResponse<TrackShipmentResponse>.SuccessResponse(new TrackShipmentResponse
-        {
-            TrackingNumber = request.TrackingNumber,
-            Carrier = request.Carrier ?? "USPS",
-            Status = "In Transit",
-            StatusDescription = "Package is in transit to destination",
-            EstimatedDelivery = DateTime.UtcNow.AddDays(3),
-            Events =
-            [
-                new() { Status = "In Transit", Description = "Package departed facility", Location = "New York, NY", EventTime = DateTime.UtcNow.AddHours(-6) },
-                new() { Status = "Processed", Description = "Package processed at origin", Location = "Chicago, IL", EventTime = DateTime.UtcNow.AddHours(-24) },
-                new() { Status = "Picked Up", Description = "Package picked up", Location = "Los Angeles, CA", EventTime = DateTime.UtcNow.AddHours(-48) }
-            ],
-            TrackingUrl = $"https://tools.usps.com/go/TrackConfirmAction?tLabels={request.TrackingNumber}"
-        });
+        return Task.FromResult(ApiResponse<TrackShipmentResponse>.FailResponse("Shipment tracking is not configured.", 501));
     }
 }
 
 public class CalculateShippingRatesHandler : IRequestHandler<CalculateShippingRatesQuery, ApiResponse<ShippingCalculationResult>>
 {
-    private readonly IShippingCalculatorService _shippingCalculator;
-    public CalculateShippingRatesHandler(IShippingCalculatorService shippingCalculator) => _shippingCalculator = shippingCalculator;
-    public async Task<ApiResponse<ShippingCalculationResult>> Handle(CalculateShippingRatesQuery request, CancellationToken ct)
+    public Task<ApiResponse<ShippingCalculationResult>> Handle(CalculateShippingRatesQuery request, CancellationToken ct)
     {
-        var result = await _shippingCalculator.CalculateShippingAsync(new CalculateShippingRequest
-        {
-            DestinationCountry = request.Country,
-            DestinationPostalCode = request.PostalCode,
-            TotalWeight = request.Weight,
-            ItemCount = request.ItemCount,
-            OrderTotal = request.OrderTotal
-        }, ct);
-
-        return ApiResponse<ShippingCalculationResult>.SuccessResponse(result);
+        return Task.FromResult(ApiResponse<ShippingCalculationResult>.FailResponse("Shipping rates are not configured.", 501));
     }
 }
 
 public class GetShippingZonesHandler : IRequestHandler<GetShippingZonesQuery, ApiResponse<List<ShippingZoneDto>>>
 {
-    public async Task<ApiResponse<List<ShippingZoneDto>>> Handle(GetShippingZonesQuery request, CancellationToken ct)
+    public Task<ApiResponse<List<ShippingZoneDto>>> Handle(GetShippingZonesQuery request, CancellationToken ct)
     {
-        return ApiResponse<List<ShippingZoneDto>>.SuccessResponse([]);
+        return Task.FromResult(ApiResponse<List<ShippingZoneDto>>.FailResponse("Shipping zones are not configured.", 501));
     }
 }
 
 public class UpdateShipmentStatusHandler : IRequestHandler<UpdateShipmentStatusCommand, ApiResponse<ShipmentDto>>
 {
-    public async Task<ApiResponse<ShipmentDto>> Handle(UpdateShipmentStatusCommand request, CancellationToken ct)
+    public Task<ApiResponse<ShipmentDto>> Handle(UpdateShipmentStatusCommand request, CancellationToken ct)
     {
-        return ApiResponse<ShipmentDto>.SuccessResponse(new ShipmentDto
-        {
-            Id = request.ShipmentId,
-            Status = request.Request.Status,
-            UpdatedAt = DateTime.UtcNow
-        }, "Shipment status updated successfully");
+        return Task.FromResult(ApiResponse<ShipmentDto>.FailResponse("Shipment updates are not configured.", 501));
     }
 }
 
 public class GetShippingAnalyticsHandler : IRequestHandler<GetShippingAnalyticsQuery, ApiResponse<ShippingAnalyticsDto>>
 {
-    public async Task<ApiResponse<ShippingAnalyticsDto>> Handle(GetShippingAnalyticsQuery request, CancellationToken ct)
+    public Task<ApiResponse<ShippingAnalyticsDto>> Handle(GetShippingAnalyticsQuery request, CancellationToken ct)
     {
-        return ApiResponse<ShippingAnalyticsDto>.SuccessResponse(new ShippingAnalyticsDto
-        {
-            TotalShipments = 500,
-            DeliveredShipments = 450,
-            InTransitShipments = 30,
-            ExceptionShipments = 10,
-            ReturnedShipments = 10,
-            TotalShippingCost = 4500.00m,
-            AverageShippingCost = 9.00m,
-            AverageDeliveryTime = 3.5m,
-            OnTimeDeliveryRate = 92.5m,
-            DamageRate = 0.5m,
-            CarrierAnalytics = [],
-            DailyShipments = []
-        });
+        return Task.FromResult(ApiResponse<ShippingAnalyticsDto>.FailResponse("Shipping analytics are not configured.", 501));
     }
 }
 
 public class GetCarriersHandler : IRequestHandler<GetCarriersQuery, ApiResponse<List<ShippingCarrierDto>>>
 {
-    public async Task<ApiResponse<List<ShippingCarrierDto>>> Handle(GetCarriersQuery request, CancellationToken ct)
+    public Task<ApiResponse<List<ShippingCarrierDto>>> Handle(GetCarriersQuery request, CancellationToken ct)
     {
-        return ApiResponse<List<ShippingCarrierDto>>.SuccessResponse(
-        [
-            new() { Code = "USPS", Name = "USPS", IsActive = true, SupportsTracking = true, SupportsLabels = true, MaxWeight = 70 },
-            new() { Code = "FedEx", Name = "FedEx", IsActive = true, SupportsTracking = true, SupportsLabels = true, MaxWeight = 150 },
-            new() { Code = "UPS", Name = "UPS", IsActive = true, SupportsTracking = true, SupportsLabels = true, MaxWeight = 150 },
-            new() { Code = "DHL", Name = "DHL", IsActive = true, SupportsTracking = true, SupportsLabels = true, MaxWeight = 150 }
-        ]);
+        return Task.FromResult(ApiResponse<List<ShippingCarrierDto>>.FailResponse("Shipping carriers are not configured.", 501));
     }
 }
 
