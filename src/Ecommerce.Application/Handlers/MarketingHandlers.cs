@@ -1,111 +1,62 @@
 using MediatR;
-using Ecommerce.Application.DTOs.Product;
-using Ecommerce.Application.DTOs.Order;
-using Ecommerce.Application.DTOs.User;
-using Ecommerce.Application.DTOs.Cart;
-using Ecommerce.Application.DTOs.Review;
 using Ecommerce.Application.DTOs.Marketing;
-using Ecommerce.Application.DTOs.Catalog;
-using Ecommerce.Application.DTOs.Inventory;
-using Ecommerce.Application.DTOs.Notification;
-using Ecommerce.Application.DTOs.CMS;
-using Ecommerce.Application.DTOs.Report;
-using Ecommerce.Application.DTOs.Search;
 using Ecommerce.Application.Wrappers;
 
 namespace Ecommerce.Application.Handlers;
 
 public class GetCouponsHandler : IRequestHandler<GetCouponsQuery, ApiResponse<List<CouponDto>>>
 {
-    public async Task<ApiResponse<List<CouponDto>>> Handle(GetCouponsQuery request, CancellationToken ct)
+    public Task<ApiResponse<List<CouponDto>>> Handle(GetCouponsQuery request, CancellationToken ct)
     {
-        return ApiResponse<List<CouponDto>>.SuccessResponse([]);
+        return Task.FromResult(ApiResponse<List<CouponDto>>.FailResponse("Coupon management is not configured.", 501));
     }
 }
 
 public class CreateCouponHandler : IRequestHandler<CreateCouponCommand, ApiResponse<CouponDto>>
 {
-    public async Task<ApiResponse<CouponDto>> Handle(CreateCouponCommand request, CancellationToken ct)
+    public Task<ApiResponse<CouponDto>> Handle(CreateCouponCommand request, CancellationToken ct)
     {
-        return ApiResponse<CouponDto>.SuccessResponse(new CouponDto
-        {
-            Id = Guid.NewGuid(),
-            Code = request.Request.Code,
-            Description = request.Request.Description,
-            DiscountType = request.Request.DiscountType,
-            DiscountValue = request.Request.DiscountValue,
-            MinimumOrderAmount = request.Request.MinimumOrderAmount,
-            MaximumDiscountAmount = request.Request.MaximumDiscountAmount,
-            UsageLimit = request.Request.UsageLimit,
-            IsActive = true,
-            StartDate = request.Request.StartDate,
-            EndDate = request.Request.EndDate,
-            CreatedAt = DateTime.UtcNow
-        }, "Coupon created successfully");
+        return Task.FromResult(ApiResponse<CouponDto>.FailResponse("Coupon creation is not configured.", 501));
     }
 }
 
 public class UpdateCouponHandler : IRequestHandler<UpdateCouponCommand, ApiResponse<CouponDto>>
 {
-    public async Task<ApiResponse<CouponDto>> Handle(UpdateCouponCommand request, CancellationToken ct)
+    public Task<ApiResponse<CouponDto>> Handle(UpdateCouponCommand request, CancellationToken ct)
     {
-        return ApiResponse<CouponDto>.SuccessResponse(new CouponDto
-        {
-            Id = request.Id,
-            Code = "SALE20",
-            Description = request.Request.Description,
-            DiscountValue = request.Request.DiscountValue,
-            IsActive = request.Request.IsActive,
-            CreatedAt = DateTime.UtcNow
-        }, "Coupon updated successfully");
+        return Task.FromResult(ApiResponse<CouponDto>.FailResponse("Coupon updates are not configured.", 501));
     }
 }
 
 public class ValidateCouponHandler : IRequestHandler<ValidateCouponCommand, ApiResponse<ValidateCouponResponse>>
 {
-    public async Task<ApiResponse<ValidateCouponResponse>> Handle(ValidateCouponCommand request, CancellationToken ct)
+    public Task<ApiResponse<ValidateCouponResponse>> Handle(ValidateCouponCommand request, CancellationToken ct)
     {
-        return ApiResponse<ValidateCouponResponse>.SuccessResponse(new ValidateCouponResponse
-        {
-            IsValid = true,
-            Message = "Coupon applied successfully",
-            DiscountAmount = 10.00m,
-            DiscountType = "Fixed",
-            CouponCode = request.Request.Code,
-            FinalAmount = request.Request.OrderAmount - 10.00m
-        });
+        return Task.FromResult(ApiResponse<ValidateCouponResponse>.FailResponse("Coupon validation is not configured.", 501));
     }
 }
 
 public class DeleteCouponHandler : IRequestHandler<DeleteCouponCommand, ApiResponse>
 {
-    public async Task<ApiResponse> Handle(DeleteCouponCommand request, CancellationToken ct)
+    public Task<ApiResponse> Handle(DeleteCouponCommand request, CancellationToken ct)
     {
-        return ApiResponse.SuccessResponse("Coupon deleted successfully");
+        return Task.FromResult(ApiResponse.FailResponse("Coupon deletion is not configured.", 501));
     }
 }
 
 public class GetBannersHandler : IRequestHandler<GetBannersQuery, ApiResponse<List<BannerDto>>>
 {
-    public async Task<ApiResponse<List<BannerDto>>> Handle(GetBannersQuery request, CancellationToken ct)
+    public Task<ApiResponse<List<BannerDto>>> Handle(GetBannersQuery request, CancellationToken ct)
     {
-        return ApiResponse<List<BannerDto>>.SuccessResponse([]);
+        return Task.FromResult(ApiResponse<List<BannerDto>>.FailResponse("Marketing banners are not configured.", 501));
     }
 }
 
 public class CreateBannerHandler : IRequestHandler<CreateBannerCommand, ApiResponse<BannerDto>>
 {
-    public async Task<ApiResponse<BannerDto>> Handle(CreateBannerCommand request, CancellationToken ct)
+    public Task<ApiResponse<BannerDto>> Handle(CreateBannerCommand request, CancellationToken ct)
     {
-        return ApiResponse<BannerDto>.SuccessResponse(new BannerDto
-        {
-            Id = Guid.NewGuid(),
-            Title = request.Request.Title,
-            ImageUrl = request.Request.ImageUrl,
-            Position = request.Request.Position,
-            IsActive = true,
-            CreatedAt = DateTime.UtcNow
-        }, "Banner created successfully");
+        return Task.FromResult(ApiResponse<BannerDto>.FailResponse("Banner creation is not configured.", 501));
     }
 }
 

@@ -17,145 +17,81 @@ namespace Ecommerce.Application.Handlers;
 
 public class GetCmsPageBySlugHandler : IRequestHandler<GetCmsPageBySlugQuery, ApiResponse<CmsPageDto>>
 {
-    public async Task<ApiResponse<CmsPageDto>> Handle(GetCmsPageBySlugQuery request, CancellationToken ct)
+    public Task<ApiResponse<CmsPageDto>> Handle(GetCmsPageBySlugQuery request, CancellationToken ct)
     {
-        return ApiResponse<CmsPageDto>.SuccessResponse(new CmsPageDto
-        {
-            Id = Guid.NewGuid(),
-            Title = "About Us",
-            Slug = request.Slug,
-            Content = "<h1>About Us</h1><p>We are a leading e-commerce platform.</p>",
-            IsPublished = true,
-            MetaTitle = "About Us - Our Story",
-            MetaDescription = "Learn about our company and mission.",
-            CreatedAt = DateTime.UtcNow
-        });
+        return Task.FromResult(ApiResponse<CmsPageDto>.FailResponse("CMS page lookup is not configured.", 501));
     }
 }
 
 public class CreateCmsPageHandler : IRequestHandler<CreateCmsPageCommand, ApiResponse<CmsPageDto>>
 {
-    public async Task<ApiResponse<CmsPageDto>> Handle(CreateCmsPageCommand request, CancellationToken ct)
+    public Task<ApiResponse<CmsPageDto>> Handle(CreateCmsPageCommand request, CancellationToken ct)
     {
-        return ApiResponse<CmsPageDto>.SuccessResponse(new CmsPageDto
-        {
-            Id = Guid.NewGuid(),
-            Title = request.Request.Title,
-            Slug = request.Request.Slug,
-            Content = request.Request.Content,
-            IsPublished = request.Request.IsPublished,
-            MetaTitle = request.Request.MetaTitle,
-            MetaDescription = request.Request.MetaDescription,
-            CreatedAt = DateTime.UtcNow
-        }, "Page created successfully");
+        return Task.FromResult(ApiResponse<CmsPageDto>.FailResponse("CMS page creation is not configured.", 501));
     }
 }
 
 public class UpdateCmsPageHandler : IRequestHandler<UpdateCmsPageCommand, ApiResponse<CmsPageDto>>
 {
-    public async Task<ApiResponse<CmsPageDto>> Handle(UpdateCmsPageCommand request, CancellationToken ct)
+    public Task<ApiResponse<CmsPageDto>> Handle(UpdateCmsPageCommand request, CancellationToken ct)
     {
-        return ApiResponse<CmsPageDto>.SuccessResponse(new CmsPageDto
-        {
-            Id = request.Id,
-            Title = request.Request.Title ?? "Updated Page",
-            Slug = "updated-page",
-            Content = request.Request.Content,
-            IsPublished = request.Request.IsPublished ?? true,
-            UpdatedAt = DateTime.UtcNow
-        }, "Page updated successfully");
+        return Task.FromResult(ApiResponse<CmsPageDto>.FailResponse("CMS page updates are not configured.", 501));
     }
 }
 
 public class DeleteCmsPageHandler : IRequestHandler<DeleteCmsPageCommand, ApiResponse>
 {
-    public async Task<ApiResponse> Handle(DeleteCmsPageCommand request, CancellationToken ct)
+    public Task<ApiResponse> Handle(DeleteCmsPageCommand request, CancellationToken ct)
     {
-        return ApiResponse.SuccessResponse("Page deleted successfully");
+        return Task.FromResult(ApiResponse.FailResponse("CMS page deletion is not configured.", 501));
     }
 }
 
 public class GetNavigationMenuHandler : IRequestHandler<GetNavigationMenuQuery, ApiResponse<NavigationMenuDto>>
 {
-    public async Task<ApiResponse<NavigationMenuDto>> Handle(GetNavigationMenuQuery request, CancellationToken ct)
+    public Task<ApiResponse<NavigationMenuDto>> Handle(GetNavigationMenuQuery request, CancellationToken ct)
     {
-        return ApiResponse<NavigationMenuDto>.SuccessResponse(new NavigationMenuDto
-        {
-            Id = Guid.NewGuid(),
-            Name = "Main Menu",
-            Position = "Header",
-            IsActive = true,
-            Items =
-            [
-                new() { Id = Guid.NewGuid(), Label = "Home", Url = "/", DisplayOrder = 1, IsActive = true },
-                new() { Id = Guid.NewGuid(), Label = "Products", Url = "/products", DisplayOrder = 2, IsActive = true },
-                new() { Id = Guid.NewGuid(), Label = "About", Url = "/about", DisplayOrder = 3, IsActive = true },
-                new() { Id = Guid.NewGuid(), Label = "Contact", Url = "/contact", DisplayOrder = 4, IsActive = true }
-            ],
-            CreatedAt = DateTime.UtcNow
-        });
+        return Task.FromResult(ApiResponse<NavigationMenuDto>.FailResponse("CMS navigation menus are not configured.", 501));
     }
 }
 
 public class GetSiteSettingsHandler : IRequestHandler<GetSiteSettingsQuery, ApiResponse<List<SiteSettingDto>>>
 {
-    public async Task<ApiResponse<List<SiteSettingDto>>> Handle(GetSiteSettingsQuery request, CancellationToken ct)
+    public Task<ApiResponse<List<SiteSettingDto>>> Handle(GetSiteSettingsQuery request, CancellationToken ct)
     {
-        return ApiResponse<List<SiteSettingDto>>.SuccessResponse(
-        [
-            new() { Id = Guid.NewGuid(), Key = "SiteName", Value = "Ecommerce Store", Group = "General", IsPublic = true },
-            new() { Id = Guid.NewGuid(), Key = "SiteTagline", Value = "Quality Products, Great Prices", Group = "General", IsPublic = true },
-            new() { Id = Guid.NewGuid(), Key = "ContactEmail", Value = "support@example.com", Group = "Contact", IsPublic = true },
-            new() { Id = Guid.NewGuid(), Key = "Currency", Value = "USD", Group = "Store", IsPublic = true },
-            new() { Id = Guid.NewGuid(), Key = "TimeZone", Value = "UTC", Group = "Store", IsPublic = false }
-        ]);
+        return Task.FromResult(ApiResponse<List<SiteSettingDto>>.FailResponse("CMS settings are not configured.", 501));
     }
 }
 
 public class UpdateSiteSettingHandler : IRequestHandler<UpdateSiteSettingCommand, ApiResponse<SiteSettingDto>>
 {
-    public async Task<ApiResponse<SiteSettingDto>> Handle(UpdateSiteSettingCommand request, CancellationToken ct)
+    public Task<ApiResponse<SiteSettingDto>> Handle(UpdateSiteSettingCommand request, CancellationToken ct)
     {
-        return ApiResponse<SiteSettingDto>.SuccessResponse(new SiteSettingDto
-        {
-            Id = request.Id,
-            Key = "UpdatedKey",
-            Value = request.Request.Value,
-            UpdatedAt = DateTime.UtcNow
-        }, "Setting updated successfully");
+        return Task.FromResult(ApiResponse<SiteSettingDto>.FailResponse("CMS setting updates are not configured.", 501));
     }
 }
 
 public class GetMediaFilesHandler : IRequestHandler<GetMediaFilesQuery, ApiResponse<List<MediaFileDto>>>
 {
-    public async Task<ApiResponse<List<MediaFileDto>>> Handle(GetMediaFilesQuery request, CancellationToken ct)
+    public Task<ApiResponse<List<MediaFileDto>>> Handle(GetMediaFilesQuery request, CancellationToken ct)
     {
-        return ApiResponse<List<MediaFileDto>>.SuccessResponse([]);
+        return Task.FromResult(ApiResponse<List<MediaFileDto>>.FailResponse("CMS media lookup is not configured.", 501));
     }
 }
 
 public class UploadMediaHandler : IRequestHandler<UploadMediaCommand, ApiResponse<MediaFileDto>>
 {
-    public async Task<ApiResponse<MediaFileDto>> Handle(UploadMediaCommand request, CancellationToken ct)
+    public Task<ApiResponse<MediaFileDto>> Handle(UploadMediaCommand request, CancellationToken ct)
     {
-        return ApiResponse<MediaFileDto>.SuccessResponse(new MediaFileDto
-        {
-            Id = Guid.NewGuid(),
-            FileName = "uploaded-file.jpg",
-            Url = "/uploads/uploaded-file.jpg",
-            ContentType = "image/jpeg",
-            FileSize = 1024000,
-            Folder = request.Request.Folder ?? "default",
-            CreatedAt = DateTime.UtcNow
-        }, "File uploaded successfully");
+        return Task.FromResult(ApiResponse<MediaFileDto>.FailResponse("CMS media upload is not configured.", 501));
     }
 }
 
 public class DeleteMediaHandler : IRequestHandler<DeleteMediaCommand, ApiResponse>
 {
-    public async Task<ApiResponse> Handle(DeleteMediaCommand request, CancellationToken ct)
+    public Task<ApiResponse> Handle(DeleteMediaCommand request, CancellationToken ct)
     {
-        return ApiResponse.SuccessResponse("File deleted successfully");
+        return Task.FromResult(ApiResponse.FailResponse("CMS media deletion is not configured.", 501));
     }
 }
 
