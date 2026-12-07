@@ -9,30 +9,30 @@ public class CmsController : ControllerBase
     [HttpGet("pages/{slug}")]
     public IActionResult GetPage(string slug)
     {
-        return Ok(new { slug, title = "Page", content = "" });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "CMS pages are not configured.");
     }
 
     [HttpGet("pages")]
     public IActionResult GetPages()
     {
-        return Ok(new { pages = new object[] { } });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "CMS pages are not configured.");
     }
 
     [HttpGet("navigation")]
     public IActionResult GetNavigation()
     {
-        return Ok(new { menus = new object[] { } });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "CMS menus are not configured.");
     }
 
     [HttpGet("settings")]
     public IActionResult GetSettings()
     {
-        return Ok(new { settings = new object[] { } });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "CMS settings are not configured.");
     }
 
     [HttpGet("media/{id:guid}")]
     public IActionResult GetMedia(Guid id)
     {
-        return Ok(new { id, url = "", type = "" });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "CMS media is not configured.");
     }
 }

@@ -9,30 +9,30 @@ public class NotificationsController : ControllerBase
     [HttpGet]
     public IActionResult GetNotifications([FromQuery] int page = 1, [FromQuery] int pageSize = 20)
     {
-        return Ok(new { page, pageSize, notifications = new object[] { } });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Notification retrieval is not configured.");
     }
 
     [HttpPost("{id:guid}/read")]
     public IActionResult MarkAsRead(Guid id)
     {
-        return Ok(new { id, read = true });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Notification updates are not configured.");
     }
 
     [HttpPost("read-all")]
     public IActionResult MarkAllAsRead()
     {
-        return Ok(new { allRead = true });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Notification updates are not configured.");
     }
 
     [HttpGet("preferences")]
     public IActionResult GetPreferences()
     {
-        return Ok(new { });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Notification preferences are not configured.");
     }
 
     [HttpPut("preferences")]
     public IActionResult UpdatePreferences([FromBody] object request)
     {
-        return Ok(new { updated = true });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Notification preference updates are not configured.");
     }
 }
