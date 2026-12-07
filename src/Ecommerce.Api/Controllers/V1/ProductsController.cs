@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Ecommerce.Application.Interfaces;
 using Ecommerce.Application.DTOs.Product;
 using Ecommerce.Application.DTOs.Search;
@@ -21,6 +22,7 @@ public class ProductsController : ControllerBase
     }
 
     [HttpGet]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(ApiResponse<PagedResponse<ProductListDto>>), 200)]
     public async Task<IActionResult> GetProducts([FromQuery] ProductSearchRequest request, CancellationToken cancellationToken)
     {
@@ -29,6 +31,7 @@ public class ProductsController : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(ApiResponse<ProductDto>), 200)]
     [ProducesResponseType(404)]
     public async Task<IActionResult> GetProduct(Guid id, CancellationToken cancellationToken)
@@ -39,6 +42,7 @@ public class ProductsController : ControllerBase
     }
 
     [HttpGet("slug/{slug}")]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(ApiResponse<ProductDto>), 200)]
     [ProducesResponseType(404)]
     public async Task<IActionResult> GetProductBySlug(string slug, CancellationToken cancellationToken)
@@ -97,6 +101,7 @@ public class ProductsController : ControllerBase
     }
 
     [HttpGet("featured")]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(ApiResponse<List<ProductDto>>), 200)]
     public async Task<IActionResult> GetFeaturedProducts([FromQuery] int count = 10, CancellationToken cancellationToken = default)
     {
@@ -105,6 +110,7 @@ public class ProductsController : ControllerBase
     }
 
     [HttpGet("new-arrivals")]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(ApiResponse<List<ProductDto>>), 200)]
     public async Task<IActionResult> GetNewArrivals([FromQuery] int count = 10, CancellationToken cancellationToken = default)
     {
@@ -113,6 +119,7 @@ public class ProductsController : ControllerBase
     }
 
     [HttpGet("best-sellers")]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(ApiResponse<List<ProductDto>>), 200)]
     public async Task<IActionResult> GetBestSellers([FromQuery] int count = 10, CancellationToken cancellationToken = default)
     {

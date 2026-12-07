@@ -10,6 +10,6 @@ public class CatalogV1Controller : ControllerBase
     [HttpGet("products")]
     public IActionResult GetProducts([FromQuery] int page = 1, [FromQuery] int pageSize = 20)
     {
-        return Ok(new { version = "v1", page, pageSize });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "The V1 catalog is not configured.");
     }
 }
