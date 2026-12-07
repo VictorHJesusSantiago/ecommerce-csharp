@@ -1,8 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Ecommerce.Application.Interfaces;
 using Ecommerce.Application.DTOs.User;
 using Ecommerce.Application.DTOs.Marketing;
+using Ecommerce.Application.Validators.Catalog;
 using Ecommerce.Application.Wrappers;
+using CreateAddressRequest = Ecommerce.Application.Validators.User.CreateAddressRequest;
+using UserAddressDto = Ecommerce.Application.Validators.User.UserAddressDto;
 
 namespace Ecommerce.Api.Controllers.V1;
 
@@ -20,7 +24,7 @@ public class UserController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<UserDto>), 200)]
     public IActionResult GetProfile()
     {
-        return Ok(ApiResponse.SuccessResponse("Profile endpoint"));
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "User profiles are not configured.");
     }
 
     [HttpPut("profile")]
@@ -28,7 +32,7 @@ public class UserController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse), 200)]
     public IActionResult UpdateProfile([FromBody] UpdateProfileRequest request)
     {
-        return Ok(ApiResponse.SuccessResponse("Profile updated successfully."));
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Profile updates are not configured.");
     }
 
     [HttpPost("change-password")]
@@ -36,7 +40,7 @@ public class UserController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse), 200)]
     public IActionResult ChangePassword([FromBody] ChangePasswordRequest request)
     {
-        return Ok(ApiResponse.SuccessResponse("Password changed successfully."));
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Password changes are not configured.");
     }
 
     [HttpGet("addresses")]
@@ -44,7 +48,7 @@ public class UserController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<List<UserAddressDto>>), 200)]
     public IActionResult GetAddresses()
     {
-        return Ok(ApiResponse<List<UserAddressDto>>.SuccessResponse([]));
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Address management is not configured.");
     }
 
     [HttpPost("addresses")]
@@ -52,7 +56,7 @@ public class UserController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<UserAddressDto>), 201)]
     public IActionResult CreateAddress([FromBody] CreateAddressRequest request)
     {
-        return Ok(ApiResponse.SuccessResponse("Address created successfully."));
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Address management is not configured.");
     }
 }
 
@@ -71,6 +75,7 @@ public class CategoriesController : ControllerBase
     }
 
     [HttpGet]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(ApiResponse<List<CategoryDto>>), 200)]
     public async Task<IActionResult> GetCategories(CancellationToken cancellationToken)
     {
@@ -79,6 +84,7 @@ public class CategoriesController : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(ApiResponse<CategoryDto>), 200)]
     [ProducesResponseType(404)]
     public async Task<IActionResult> GetCategory(Guid id, CancellationToken cancellationToken)
@@ -122,6 +128,7 @@ public class CategoriesController : ControllerBase
 [ApiController]
 [Route("api/v1/[controller]")]
 [Produces("application/json")]
+[AllowAnonymous]
 public class MarketingController : ControllerBase
 {
     private readonly ILogger<MarketingController> _logger;
@@ -132,25 +139,20 @@ public class MarketingController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<ValidateCouponResponse>), 200)]
     public IActionResult ValidateCoupon([FromBody] ValidateCouponRequest request)
     {
-        return Ok(ApiResponse<ValidateCouponResponse>.SuccessResponse(new ValidateCouponResponse
-        {
-            IsValid = true,
-            CouponType = "Percentage",
-            DiscountAmount = 10.00m
-        }));
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Coupon validation is not configured.");
     }
 
     [HttpGet("banners")]
     [ProducesResponseType(typeof(ApiResponse<List<BannerDto>>), 200)]
     public IActionResult GetBanners([FromQuery] string position = "HomeTop")
     {
-        return Ok(ApiResponse<List<BannerDto>>.SuccessResponse([]));
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Marketing banners are not configured.");
     }
 
     [HttpPost("newsletter/subscribe")]
     [ProducesResponseType(typeof(ApiResponse), 200)]
     public IActionResult SubscribeNewsletter([FromBody] SubscribeNewsletterRequest request)
     {
-        return Ok(ApiResponse.SuccessResponse("Successfully subscribed to newsletter."));
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Newsletter subscriptions are not configured.");
     }
 }

@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Ecommerce.Application.Interfaces;
 using Ecommerce.Application.DTOs.Order;
 using Ecommerce.Application.DTOs.Cart;
@@ -21,7 +22,7 @@ public class OrdersController : ControllerBase
     }
 
     [HttpGet]
-    [Authorize]
+    [Authorize(Roles = "Admin,Manager")]
     [ProducesResponseType(typeof(ApiResponse<PagedResponse<OrderDto>>), 200)]
     public async Task<IActionResult> GetOrders([FromQuery] OrderSearchRequest request, CancellationToken cancellationToken)
     {
@@ -30,7 +31,7 @@ public class OrdersController : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
-    [Authorize]
+    [Authorize(Roles = "Admin,Manager")]
     [ProducesResponseType(typeof(ApiResponse<OrderDto>), 200)]
     [ProducesResponseType(404)]
     public async Task<IActionResult> GetOrder(Guid id, CancellationToken cancellationToken)
@@ -41,7 +42,7 @@ public class OrdersController : ControllerBase
     }
 
     [HttpGet("number/{orderNumber}")]
-    [Authorize]
+    [Authorize(Roles = "Admin,Manager")]
     [ProducesResponseType(typeof(ApiResponse<OrderDto>), 200)]
     [ProducesResponseType(404)]
     public async Task<IActionResult> GetOrderByNumber(string orderNumber, CancellationToken cancellationToken)
@@ -56,7 +57,12 @@ public class OrdersController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<List<OrderDto>>), 200)]
     public async Task<IActionResult> GetMyOrders([FromQuery] int page = 1, [FromQuery] int pageSize = 10, CancellationToken cancellationToken = default)
     {
-        var userId = Guid.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
+        var userIdClaim = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        if (!Guid.TryParse(userIdClaim, out var userId))
+        {
+            return Forbid();
+        }
+
         var result = await _orderService.GetCustomerOrdersAsync(userId, page, pageSize, cancellationToken);
         return Ok(result);
     }
@@ -74,7 +80,7 @@ public class OrdersController : ControllerBase
     }
 
     [HttpPost("{id:guid}/cancel")]
-    [Authorize]
+    [Authorize(Roles = "Admin,Manager")]
     [ProducesResponseType(typeof(ApiResponse), 200)]
     [ProducesResponseType(400)]
     public async Task<IActionResult> CancelOrder(Guid id, [FromBody] string reason, CancellationToken cancellationToken)
@@ -89,6 +95,7 @@ public class OrdersController : ControllerBase
 [ApiController]
 [Route("api/v1/[controller]")]
 [Produces("application/json")]
+[Authorize]
 public class CartController : ControllerBase
 {
     private readonly ICartService _cartService;
@@ -104,9 +111,8 @@ public class CartController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<CartDto>), 200)]
     public async Task<IActionResult> GetCart(CancellationToken cancellationToken)
     {
-        var userId = GetUserId();
-        var sessionId = GetSessionId();
-        var result = await _cartService.GetCartAsync(userId, sessionId, cancellationToken);
+        if (!TryGetUserId(out var userId)) return Forbid();
+        var result = await _cartService.GetCartAsync(userId, null, cancellationToken);
         return Ok(result);
     }
 
@@ -115,9 +121,8 @@ public class CartController : ControllerBase
     [ProducesResponseType(400)]
     public async Task<IActionResult> AddToCart([FromBody] AddToCartRequest request, CancellationToken cancellationToken)
     {
-        var userId = GetUserId();
-        var sessionId = GetSessionId();
-        var result = await _cartService.AddToCartAsync(userId, sessionId, request, cancellationToken);
+        if (!TryGetUserId(out var userId)) return Forbid();
+        var result = await _cartService.AddToCartAsync(userId, null, request, cancellationToken);
         if (!result.Success) return BadRequest(result);
         return Ok(result);
     }
@@ -126,9 +131,8 @@ public class CartController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse), 200)]
     public async Task<IActionResult> UpdateCartItem(Guid productId, [FromBody] UpdateCartItemRequest request, CancellationToken cancellationToken)
     {
-        var userId = GetUserId();
-        var sessionId = GetSessionId();
-        var result = await _cartService.UpdateCartItemAsync(userId, sessionId, productId, request, cancellationToken: cancellationToken);
+        if (!TryGetUserId(out var userId)) return Forbid();
+        var result = await _cartService.UpdateCartItemAsync(userId, null, productId, request, cancellationToken: cancellationToken);
         if (!result.Success) return BadRequest(result);
         return Ok(result);
     }
@@ -137,9 +141,8 @@ public class CartController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse), 200)]
     public async Task<IActionResult> RemoveFromCart(Guid productId, [FromQuery] string? variantId, CancellationToken cancellationToken)
     {
-        var userId = GetUserId();
-        var sessionId = GetSessionId();
-        var result = await _cartService.RemoveFromCartAsync(userId, sessionId, productId, variantId, cancellationToken);
+        if (!TryGetUserId(out var userId)) return Forbid();
+        var result = await _cartService.RemoveFromCartAsync(userId, null, productId, variantId, cancellationToken);
         if (!result.Success) return BadRequest(result);
         return Ok(result);
     }
@@ -148,22 +151,13 @@ public class CartController : ControllerBase
     [ProducesResponseType(typeof(ApiResponse<CartDto>), 200)]
     public async Task<IActionResult> ClearCart(CancellationToken cancellationToken)
     {
-        var userId = GetUserId();
-        var sessionId = GetSessionId();
-        var result = await _cartService.ClearCartAsync(userId, sessionId, cancellationToken);
+        if (!TryGetUserId(out var userId)) return Forbid();
+        var result = await _cartService.ClearCartAsync(userId, null, cancellationToken);
         return Ok(result);
     }
 
-    private Guid? GetUserId()
-    {
-        var claim = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier);
-        return claim != null ? Guid.Parse(claim.Value) : null;
-    }
-
-    private string? GetSessionId()
-    {
-        return Request.Headers["X-Session-Id"].FirstOrDefault();
-    }
+    private bool TryGetUserId(out Guid userId) =>
+        Guid.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out userId);
 }
 
 [ApiController]
