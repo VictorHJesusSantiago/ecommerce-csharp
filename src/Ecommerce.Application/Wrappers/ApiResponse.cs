@@ -34,11 +34,18 @@ public class ApiResponse<T>
 
 public class PagedResponse<T>
 {
-    public IReadOnlyList<T> Items { get; set; } = [];
-    public int TotalCount { get; set; }
-    public int Page { get; set; }
+    private IReadOnlyList<T> _items = [];
+    private int _totalCount;
+    private int _page;
+
+    public IReadOnlyList<T> Items { get => _items; set => _items = value ?? []; }
+    public IReadOnlyList<T> Data { get => _items; set => _items = value ?? []; }
+    public int TotalCount { get => _totalCount; set => _totalCount = value; }
+    public int TotalRecords { get => _totalCount; set => _totalCount = value; }
+    public int Page { get => _page; set => _page = value; }
+    public int PageNumber { get => _page; set => _page = value; }
     public int PageSize { get; set; }
-    public int TotalPages => (int)Math.Ceiling(TotalCount / (double)PageSize);
+    public int TotalPages => PageSize > 0 ? (int)Math.Ceiling(TotalCount / (double)PageSize) : 0;
     public bool HasPreviousPage => Page > 1;
     public bool HasNextPage => Page < TotalPages;
     public string? NextPageUrl { get; set; }
@@ -46,13 +53,7 @@ public class PagedResponse<T>
 
     public static PagedResponse<T> Create(IReadOnlyList<T> items, int totalCount, int page, int pageSize)
     {
-        return new PagedResponse<T>
-        {
-            Items = items,
-            TotalCount = totalCount,
-            Page = page,
-            PageSize = pageSize
-        };
+        return new PagedResponse<T> { Data = items, TotalRecords = totalCount, PageNumber = page, PageSize = pageSize };
     }
 }
 

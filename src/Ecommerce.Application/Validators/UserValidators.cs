@@ -1,6 +1,8 @@
 using Ecommerce.Domain.Entities.Ordering;
 using Ecommerce.Domain.Entities.User;
 
+using FluentValidation;
+
 namespace Ecommerce.Application.Validators.User;
 
 public class RegisterRequestValidator : AbstractValidator<RegisterRequest>
