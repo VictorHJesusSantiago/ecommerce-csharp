@@ -9,30 +9,30 @@ public class ReviewsController : ControllerBase
     [HttpGet("products/{productId:guid}/reviews")]
     public IActionResult GetProductReviews(Guid productId, [FromQuery] int page = 1)
     {
-        return Ok(new { productId, page, reviews = new object[] { } });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Review retrieval is not configured.");
     }
 
     [HttpPost("products/{productId:guid}/reviews")]
     public IActionResult CreateReview(Guid productId, [FromBody] object request)
     {
-        return Ok(new { reviewId = Guid.NewGuid() });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Review creation is not configured.");
     }
 
     [HttpPut("reviews/{id:guid}")]
     public IActionResult UpdateReview(Guid id, [FromBody] object request)
     {
-        return Ok(new { id, updated = true });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Review updates are not configured.");
     }
 
     [HttpDelete("reviews/{id:guid}")]
     public IActionResult DeleteReview(Guid id)
     {
-        return Ok(new { id, deleted = true });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Review deletion is not configured.");
     }
 
     [HttpPost("reviews/{id:guid}/helpful")]
     public IActionResult VoteHelpful(Guid id, [FromBody] object request)
     {
-        return Ok(new { id, voted = true });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Review voting is not configured.");
     }
 }

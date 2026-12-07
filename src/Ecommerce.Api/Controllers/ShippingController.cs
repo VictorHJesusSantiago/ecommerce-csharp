@@ -9,18 +9,18 @@ public class ShippingController : ControllerBase
     [HttpPost("rates")]
     public IActionResult GetShippingRates([FromBody] object request)
     {
-        return Ok(new { rates = new object[] { } });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Shipping rates are not configured.");
     }
 
     [HttpGet("track/{trackingNumber}")]
     public IActionResult TrackShipment(string trackingNumber)
     {
-        return Ok(new { trackingNumber, status = "in-transit", events = new object[] { } });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Shipment tracking is not configured.");
     }
 
     [HttpPost("estimate")]
     public IActionResult EstimateShipping([FromBody] object request)
     {
-        return Ok(new { estimatedCost = 0m, estimatedDays = 3 });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Shipping estimates are not configured.");
     }
 }
