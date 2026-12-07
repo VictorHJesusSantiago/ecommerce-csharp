@@ -9,18 +9,18 @@ public class WishlistController : ControllerBase
     [HttpGet]
     public IActionResult GetWishlist()
     {
-        return Ok(new { items = new object[] { } });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Wishlist retrieval is not configured.");
     }
 
     [HttpPost("items")]
     public IActionResult AddToWishlist([FromBody] object request)
     {
-        return Ok(new { added = true });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Wishlist updates are not configured.");
     }
 
     [HttpDelete("items/{productId:guid}")]
     public IActionResult RemoveFromWishlist(Guid productId)
     {
-        return Ok(new { productId, removed = true });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Wishlist updates are not configured.");
     }
 }
