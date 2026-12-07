@@ -17,62 +17,33 @@ namespace Ecommerce.Application.Handlers;
 
 public class SearchHandler : IRequestHandler<SearchQuery, ApiResponse<SearchResultDto>>
 {
-    public async Task<ApiResponse<SearchResultDto>> Handle(SearchQuery request, CancellationToken ct)
+    public Task<ApiResponse<SearchResultDto>> Handle(SearchQuery request, CancellationToken ct)
     {
-        var result = new SearchResultDto
-        {
-            Query = request.Query,
-            TotalResults = 24,
-            Page = request.Page,
-            PageSize = request.PageSize,
-            ElapsedMilliseconds = 45.5,
-            Items = [],
-            Filters = new SearchFiltersDto(),
-            Suggestions = [],
-            RelatedSearches = []
-        };
-
-        return ApiResponse<SearchResultDto>.SuccessResponse(result);
+        return Task.FromResult(ApiResponse<SearchResultDto>.FailResponse("Search is not configured.", 501));
     }
 }
 
 public class GetAutocompleteHandler : IRequestHandler<GetAutocompleteQuery, ApiResponse<SearchAutocompleteDto>>
 {
-    public async Task<ApiResponse<SearchAutocompleteDto>> Handle(GetAutocompleteQuery request, CancellationToken ct)
+    public Task<ApiResponse<SearchAutocompleteDto>> Handle(GetAutocompleteQuery request, CancellationToken ct)
     {
-        return ApiResponse<SearchAutocompleteDto>.SuccessResponse(new SearchAutocompleteDto
-        {
-            Query = request.Query,
-            Suggestions = [],
-            Trending = [],
-            RecentSearches = [],
-            ElapsedMilliseconds = 12.3
-        });
+        return Task.FromResult(ApiResponse<SearchAutocompleteDto>.FailResponse("Search suggestions are not configured.", 501));
     }
 }
 
 public class GetTrendingSearchesHandler : IRequestHandler<GetTrendingSearchesQuery, ApiResponse<List<TrendingSearchDto>>>
 {
-    public async Task<ApiResponse<List<TrendingSearchDto>>> Handle(GetTrendingSearchesQuery request, CancellationToken ct)
+    public Task<ApiResponse<List<TrendingSearchDto>>> Handle(GetTrendingSearchesQuery request, CancellationToken ct)
     {
-        return ApiResponse<List<TrendingSearchDto>>.SuccessResponse([]);
+        return Task.FromResult(ApiResponse<List<TrendingSearchDto>>.FailResponse("Trending searches are not configured.", 501));
     }
 }
 
 public class GetSearchAnalyticsHandler : IRequestHandler<GetSearchAnalyticsQuery, ApiResponse<SearchAnalyticsDto>>
 {
-    public async Task<ApiResponse<SearchAnalyticsDto>> Handle(GetSearchAnalyticsQuery request, CancellationToken ct)
+    public Task<ApiResponse<SearchAnalyticsDto>> Handle(GetSearchAnalyticsQuery request, CancellationToken ct)
     {
-        return ApiResponse<SearchAnalyticsDto>.SuccessResponse(new SearchAnalyticsDto
-        {
-            TotalSearches = 15000,
-            UniqueQueries = 3500,
-            AverageResultsPerQuery = 18.5,
-            ZeroResultRate = 5.2,
-            TopQueries = [],
-            ZeroResultQueries = [],
-            DailyTrends = []
-        });
+        return Task.FromResult(ApiResponse<SearchAnalyticsDto>.FailResponse("Search analytics are not configured.", 501));
     }
 }
 
