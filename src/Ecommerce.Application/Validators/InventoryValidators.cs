@@ -243,3 +243,4 @@ public class WarehouseInventorySummaryDto
     public decimal TotalValue { get; set; }
     public decimal CapacityUtilization { get; set; }
 }
+using FluentValidation;
