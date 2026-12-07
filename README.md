@@ -17,7 +17,7 @@
 ██╔══╝  ██║     ██║   ██║██║╚██╔╝██║██║╚██╔╝██║██╔══╝  ██╔══██╗██║     ██╔══╝
 ███████╗╚██████╗╚██████╔╝██║ ╚═╝ ██║██║ ╚═╝ ██║███████╗██║  ██║╚██████╗███████╗
 ╚══════╝ ╚═════╝  ╚═════╝ ╚═╝     ╚═╝╚═╝     ╚═╝╚══════╝╚═╝  ╚═╝ ╚═════╝╚══════╝
-        Full-featured e-commerce — .NET 8, Clean Architecture, modern C#
+        Full-featured e-commerce — .NET 10, Clean Architecture, modern C#
 ```
 
 ---
@@ -105,7 +105,7 @@
 <details>
 <summary>▶️ <strong>Click to expand / collapse this section</strong></summary>
 
-**E-Commerce Platform** is a full-featured e-commerce solution built with **.NET 8**, **Clean Architecture**, and modern C# practice — a product catalog with categories, brands, variants and search; session-based and account-based carts; order processing with tracking and history; **Stripe and PayPal** payments; user management with profiles and addresses; marketing with coupons, promotions, banners and newsletters; product reviews, warehouse inventory, a CMS for pages/menus/settings/media, and notifications via **SendGrid, SMS (Twilio) and push**.
+**E-Commerce Platform** is a full-featured e-commerce solution built with **.NET 10**, **Clean Architecture**, and modern C# practice — a product catalog with categories, brands, variants and search; session-based and account-based carts; order processing with tracking and history; **Stripe and PayPal** payments; user management with profiles and addresses; marketing with coupons, promotions, banners and newsletters; product reviews, warehouse inventory, a CMS for pages/menus/settings/media, and notifications via **SendGrid, SMS (Twilio) and push**.
 
 Two surfaces share one backend: a **versioned REST API with Swagger** (`Ecommerce.Api`) and an **MVC storefront with Razor Pages** (`Ecommerce.Web`). External services (`Redis`, `RabbitMQ`) have in-memory fallbacks, so the whole solution runs even without infrastructure.
 
@@ -188,9 +188,9 @@ Dependencies point inward: the **Domain** knows nothing, **Application** knows t
 
 | Layer | Technology | Purpose |
 |-------|-----------|---------|
-| 🧠 **Language** | C# 12 / .NET 8 | Every project |
-| 🗄️ **ORM** | Entity Framework Core 8 | Data access |
-| 🖥️ **API** | ASP.NET Core 8, versioning, Swagger | Versioned REST |
+| 🧠 **Language** | C# 14 / .NET 10 | Every project |
+| 🗄️ **ORM** | Entity Framework Core 10 | Data access |
+| 🖥️ **API** | ASP.NET Core 10, versioning, Swagger | Versioned REST |
 | 🌐 **Storefront** | Razor Pages / MVC | Frontend |
 | ⚡ **Caching** | Redis with in-memory fallback | Cache-aside |
 | 📨 **Messaging** | RabbitMQ with in-memory fallback | Async bus |
@@ -203,7 +203,7 @@ Dependencies point inward: the **Domain** knows nothing, **Application** knows t
 
 </details>
 
-## 📐 Design Patterns Applied
+## 🎨 Design Patterns Applied
 
 <details>
 <summary>▶️ <strong>Click to expand / collapse this section</strong></summary>
@@ -283,7 +283,7 @@ MVC storefront built with Razor Pages: pages, ViewComponents and models consumed
 
 </details>
 
-## 📋 Business Rules
+## 💼 Business Rules
 
 <details>
 <summary>▶️ <strong>Click to expand / collapse this section</strong></summary>
@@ -303,7 +303,7 @@ MVC storefront built with Razor Pages: pages, ViewComponents and models consumed
 
 </details>
 
-## ✨ Functional Requirements
+## ✅ Functional Requirements
 
 <details>
 <summary>▶️ <strong>Click to expand / collapse this section</strong></summary>
@@ -329,7 +329,7 @@ MVC storefront built with Razor Pages: pages, ViewComponents and models consumed
 
 </details>
 
-## ⚙️ Non-Functional Requirements
+## ⚡ Non-Functional Requirements
 
 <details>
 <summary>▶️ <strong>Click to expand / collapse this section</strong></summary>

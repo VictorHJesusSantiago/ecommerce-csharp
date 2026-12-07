@@ -17,7 +17,7 @@
 ██╔══╝  ██║     ██║   ██║██║╚██╔╝██║██║╚██╔╝██║██╔══╝  ██╔══██╗██║     ██╔══╝
 ███████╗╚██████╗╚██████╔╝██║ ╚═╝ ██║██║ ╚═╝ ██║███████╗██║  ██║╚██████╗███████╗
 ╚══════╝ ╚═════╝  ╚═════╝ ╚═╝     ╚═╝╚═╝     ╚═╝╚══════╝╚═╝  ╚═╝ ╚═════╝╚══════╝
-        E-commerce completo — .NET 8, Clean Architecture y C# moderno
+        E-commerce completo — .NET 10, Clean Architecture y C# moderno
 ```
 
 ---
@@ -49,7 +49,7 @@
 
 ---
 
-## 📑 Índice
+## 📑 Tabla de Contenidos
 
 <details>
 <summary>▶️ <strong>Haz clic para expandir / contraer esta sección</strong></summary>
@@ -104,7 +104,7 @@
 <details>
 <summary>▶️ <strong>Haz clic para expandir / contraer esta sección</strong></summary>
 
-**E-Commerce Platform** es una solución completa de e-commerce construida con **.NET 8**, **Clean Architecture** y práctica moderna de C# — catálogo de productos con categorías, marcas, variantes y búsqueda; carrito por sesión y por cuenta; procesamiento de pedidos con seguimiento e historial; pagos con **Stripe y PayPal**; gestión de usuarios con perfiles y direcciones; marketing con cupones, promociones, banners y newsletters; reseñas de producto, inventario de depósito, un CMS para páginas/menús/configuración/medios, y notificaciones vía **SendGrid, SMS (Twilio) y push**.
+**E-Commerce Platform** es una solución completa de e-commerce construida con **.NET 10**, **Clean Architecture** y práctica moderna de C# — catálogo de productos con categorías, marcas, variantes y búsqueda; carrito por sesión y por cuenta; procesamiento de pedidos con seguimiento e historial; pagos con **Stripe y PayPal**; gestión de usuarios con perfiles y direcciones; marketing con cupones, promociones, banners y newsletters; reseñas de producto, inventario de depósito, un CMS para páginas/menús/configuración/medios, y notificaciones vía **SendGrid, SMS (Twilio) y push**.
 
 Dos superficies comparten un backend: una **API REST versionada con Swagger** (`Ecommerce.Api`) y una **tienda MVC con Razor Pages** (`Ecommerce.Web`). Los servicios externos (`Redis`, `RabbitMQ`) tienen fallback en memoria, así que la solución completa corre incluso sin infraestructura.
 
@@ -180,29 +180,43 @@ Las dependencias apuntan hacia adentro: el **Domain** no sabe nada, la **Applica
 
 </details>
 
-## 🛠️ Stack Tecnológica
+## 🛠️ Stack Tecnológico
 
 <details>
-<summary>▶️ <strong>Haz clic para expandir / contraer esta sección</strong></summary>
+<summary>Haga clic para expandir o contraer esta sección</summary>
 
-| Capa | Tecnología | Propósito |
-|------|-----------|-----------|
-| 🧠 **Lenguaje** | C# 12 / .NET 8 | Todos los proyectos |
-| 🗄️ **ORM** | Entity Framework Core 8 | Acceso a datos |
-| 🖥️ **API** | ASP.NET Core 8, versionado, Swagger | REST versionado |
-| 🌐 **Tienda** | Razor Pages / MVC | Frontend |
-| ⚡ **Caché** | Redis con fallback en memoria | Cache-aside |
-| 📨 **Mensajería** | RabbitMQ con fallback en memoria | Bus asíncrono |
-| 💳 **Pagos** | Stripe + PayPal | Proveedores de checkout |
-| ✉️ **Notificaciones** | SendGrid, SMS Twilio, push | Comunicaciones salientes |
-| 🧪 **Pruebas** | xUnit, Moq, FluentAssertions | Unit / integración / arquitectura |
-| 🐳 **Contenedores** | docker-compose (`docker/docker-compose.yml`) | Stack local completa |
+Consulte el manifiesto del proyecto y las instrucciones de instalación existentes para confirmar versiones y dependencias opcionales.
 
----
+| Layer | Technology | Version | Purpose |
+|---|---|---|---|
+| Runtime | See project manifest | Configured version | Execute the application |
+| Data | See repository configuration | Configured version | Persist or exchange project data |
 
 </details>
 
-## 📐 Patrones de Diseño Aplicados
+
+---
+
+<div align="center">
+
+---
+
+### 🛒 E-Commerce Platform
+
+*Del catálogo al checkout, arquitectura limpia en el medio.*
+
+[![C#](https://img.shields.io/badge/Powered%20by-C%23%20%2F%20.NET%208-68217A?style=flat-square&logo=csharp&logoColor=white)]()
+[![Clean Arch](https://img.shields.io/badge/Clean%20Architecture-5%20capas-10B981?style=flat-square&logo=clean-translate&logoColor=white)]()
+[![Pagos](https://img.shields.io/badge/Stripe%20%2B%20PayPal-005CA5?style=flat-square&logo=stripe&logoColor=white)]()
+
+<br/>
+
+```
+"El Domain no sabe nada; todo servicio externo es un adaptador."
+```
+
+</div>
+## 🎨 Patrones de Diseño Aplicados
 
 <details>
 <summary>▶️ <strong>Haz clic para expandir / contraer esta sección</strong></summary>
@@ -282,7 +296,7 @@ Tienda MVC construida con Razor Pages: páginas, ViewComponents y models consumi
 
 </details>
 
-## 📋 Reglas de Negocio
+## 💼 Reglas de Negocio
 
 <details>
 <summary>▶️ <strong>Haz clic para expandir / contraer esta sección</strong></summary>
@@ -302,7 +316,7 @@ Tienda MVC construida con Razor Pages: páginas, ViewComponents y models consumi
 
 </details>
 
-## ✨ Requisitos Funcionales
+## ✅ Requisitos Funcionales
 
 <details>
 <summary>▶️ <strong>Haz clic para expandir / contraer esta sección</strong></summary>
@@ -328,7 +342,7 @@ Tienda MVC construida con Razor Pages: páginas, ViewComponents y models consumi
 
 </details>
 
-## ⚙️ Requisitos No Funcionales
+## ⚡ Requisitos No Funcionales
 
 <details>
 <summary>▶️ <strong>Haz clic para expandir / contraer esta sección</strong></summary>
@@ -501,7 +515,7 @@ dotnet test
 
 </details>
 
-## 📊 Métricas & Monitoreo
+## 📊 Métricas & Monitorización
 
 <details>
 <summary>▶️ <strong>Haz clic para expandir / contraer esta sección</strong></summary>
@@ -548,24 +562,24 @@ docker-compose -f docker/docker-compose.yml up --build
 
 </details>
 
+### 🛠️ Stack Tecnológica
+
+<details>
+<summary>▶️ <strong>Haz clic para expandir / contraer esta sección</strong></summary>
+
+| Capa | Tecnología | Propósito |
+|------|-----------|-----------|
+| 🧠 **Lenguaje** | C# 14 / .NET 10 | Todos los proyectos |
+| 🗄️ **ORM** | Entity Framework Core 10 | Acceso a datos |
+| 🖥️ **API** | ASP.NET Core 10, versionado, Swagger | REST versionado |
+| 🌐 **Tienda** | Razor Pages / MVC | Frontend |
+| ⚡ **Caché** | Redis con fallback en memoria | Cache-aside |
+| 📨 **Mensajería** | RabbitMQ con fallback en memoria | Bus asíncrono |
+| 💳 **Pagos** | Stripe + PayPal | Proveedores de checkout |
+| ✉️ **Notificaciones** | SendGrid, SMS Twilio, push | Comunicaciones salientes |
+| 🧪 **Pruebas** | xUnit, Moq, FluentAssertions | Unit / integración / arquitectura |
+| 🐳 **Contenedores** | docker-compose (`docker/docker-compose.yml`) | Stack local completa |
+
 ---
 
-<div align="center">
-
----
-
-### 🛒 E-Commerce Platform
-
-*Del catálogo al checkout, arquitectura limpia en el medio.*
-
-[![C#](https://img.shields.io/badge/Powered%20by-C%23%20%2F%20.NET%208-68217A?style=flat-square&logo=csharp&logoColor=white)]()
-[![Clean Arch](https://img.shields.io/badge/Clean%20Architecture-5%20capas-10B981?style=flat-square&logo=clean-translate&logoColor=white)]()
-[![Pagos](https://img.shields.io/badge/Stripe%20%2B%20PayPal-005CA5?style=flat-square&logo=stripe&logoColor=white)]()
-
-<br/>
-
-```
-"El Domain no sabe nada; todo servicio externo es un adaptador."
-```
-
-</div>
+</details>

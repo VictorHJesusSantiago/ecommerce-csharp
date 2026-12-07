@@ -17,7 +17,7 @@
 ██╔══╝  ██║     ██║   ██║██║╚██╔╝██║██║╚██╔╝██║██╔══╝  ██╔══██╗██║     ██╔══╝
 ███████╗╚██████╗╚██████╔╝██║ ╚═╝ ██║██║ ╚═╝ ██║███████╗██║  ██║╚██████╗███████╗
 ╚══════╝ ╚═════╝  ╚═════╝ ╚═╝     ╚═╝╚═╝     ╚═╝╚══════╝╚═╝  ╚═╝ ╚═════╝╚══════╝
-   E-commerce completo — .NET 8, Clean Architecture e C# moderno
+   E-commerce completo — .NET 10, Clean Architecture e C# moderno
 ```
 
 ---
@@ -104,7 +104,7 @@
 <details>
 <summary>▶️ <strong>Clique para expandir / recolher esta seção</strong></summary>
 
-**E-Commerce Platform** é uma solução completa de e-commerce construída com **.NET 8**, **Clean Architecture** e prática moderna de C# — catálogo de produtos com categorias, marcas, variantes e busca; carrinho por sessão e por conta; processamento de pedidos com rastreio e histórico; pagamentos com **Stripe e PayPal**; gerenciamento de usuários com perfis e endereços; marketing com cupons, promoções, banners e newsletters; avaliações de produto, estoque em depósito, um CMS para páginas/menus/configurações/mídia, e notificações via **SendGrid, SMS (Twilio) e push**.
+**E-Commerce Platform** é uma solução completa de e-commerce construída com **.NET 10**, **Clean Architecture** e prática moderna de C# — catálogo de produtos com categorias, marcas, variantes e busca; carrinho por sessão e por conta; processamento de pedidos com rastreio e histórico; pagamentos com **Stripe e PayPal**; gerenciamento de usuários com perfis e endereços; marketing com cupons, promoções, banners e newsletters; avaliações de produto, estoque em depósito, um CMS para páginas/menus/configurações/mídia, e notificações via **SendGrid, SMS (Twilio) e push**.
 
 Duas superfícies compartilham um backend: uma **API REST versionada com Swagger** (`Ecommerce.Api`) e uma **loja MVC com Razor Pages** (`Ecommerce.Web`). Serviços externos (`Redis`, `RabbitMQ`) têm fallback em memória, então a solução inteira roda mesmo sem infraestrutura.
 
@@ -187,9 +187,9 @@ As dependências apontam para dentro: o **Domain** não sabe de nada, a **Applic
 
 | Camada | Tecnologia | Propósito |
 |--------|-----------|-----------|
-| 🧠 **Linguagem** | C# 12 / .NET 8 | Todos os projetos |
-| 🗄️ **ORM** | Entity Framework Core 8 | Acesso a dados |
-| 🖥️ **API** | ASP.NET Core 8, versionamento, Swagger | REST versionado |
+| 🧠 **Linguagem** | C# 14 / .NET 10 | Todos os projetos |
+| 🗄️ **ORM** | Entity Framework Core 10 | Acesso a dados |
+| 🖥️ **API** | ASP.NET Core 10, versionamento, Swagger | REST versionado |
 | 🌐 **Loja** | Razor Pages / MVC | Frontend |
 | ⚡ **Cache** | Redis com fallback em memória | Cache-aside |
 | 📨 **Mensageria** | RabbitMQ com fallback em memória | Barramento assíncrono |
@@ -202,7 +202,7 @@ As dependências apontam para dentro: o **Domain** não sabe de nada, a **Applic
 
 </details>
 
-## 📐 Padrões de Projeto Aplicados
+## 🎨 Padrões de Projeto Aplicados
 
 <details>
 <summary>▶️ <strong>Clique para expandir / recolher esta seção</strong></summary>
@@ -282,7 +282,7 @@ Loja MVC construída com Razor Pages: páginas, ViewComponents e models consumid
 
 </details>
 
-## 📋 Regras de Negócio
+## 💼 Regras de Negócio
 
 <details>
 <summary>▶️ <strong>Clique para expandir / recolher esta seção</strong></summary>
@@ -302,7 +302,7 @@ Loja MVC construída com Razor Pages: páginas, ViewComponents e models consumid
 
 </details>
 
-## ✨ Requisitos Funcionais
+## ✅ Requisitos Funcionais
 
 <details>
 <summary>▶️ <strong>Clique para expandir / recolher esta seção</strong></summary>
@@ -328,7 +328,7 @@ Loja MVC construída com Razor Pages: páginas, ViewComponents e models consumid
 
 </details>
 
-## ⚙️ Requisitos Não Funcionais
+## ⚡ Requisitos Não Funcionais
 
 <details>
 <summary>▶️ <strong>Clique para expandir / recolher esta seção</strong></summary>
