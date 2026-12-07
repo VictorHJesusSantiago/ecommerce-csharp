@@ -1,22 +1,23 @@
 using Ecommerce.Application.DTOs.Product;
+using Microsoft.Extensions.Logging;
 using Ecommerce.Application.DTOs.Search;
+using Ecommerce.Application.Contracts;
 using Ecommerce.Application.Wrappers;
 using Ecommerce.Application.Interfaces;
 using Ecommerce.Application.Common;
-using Ecommerce.Application.DTOs.Catalog;
 using System.Linq.Expressions;
 
 namespace Ecommerce.Application.Services;
 
 public partial class ProductService : IProductService
 {
-    private readonly IRepository<Ecommerce.Domain.Entities.Catalog.Product> _productRepo;
+    private readonly IProductRepository _productRepo;
     private readonly ICacheService _cache;
     private readonly IEventBus _eventBus;
     private readonly ILogger<ProductService> _logger;
 
     public ProductService(
-        IRepository<Ecommerce.Domain.Entities.Catalog.Product> productRepo,
+        IProductRepository productRepo,
         ICacheService cache,
         IEventBus eventBus,
         ILogger<ProductService> logger)
@@ -54,6 +55,12 @@ public partial class ProductService : IProductService
 
     public async Task<ApiResponse<PagedResponse<ProductListDto>>> SearchProductsAsync(ProductSearchRequest request, CancellationToken ct = default)
     {
+        if (request.Page is < 1 or > 1_000_000 || request.PageSize is < 1 or > 100 ||
+            (request.MinPrice.HasValue && request.MinPrice.Value < 0) ||
+            (request.MaxPrice.HasValue && request.MaxPrice.Value < 0) ||
+            (request.MinPrice.HasValue && request.MaxPrice.HasValue && request.MinPrice > request.MaxPrice))
+            return ApiResponse<PagedResponse<ProductListDto>>.FailResponse("Invalid product search range or pagination.", 400);
+
         var cacheKey = $"products_search_{request.GetHashCode()}";
         var cached = await _cache.GetAsync<PagedResponse<ProductListDto>>(cacheKey, ct);
         if (cached is not null)
@@ -65,33 +72,19 @@ public partial class ProductService : IProductService
             (!request.BrandId.HasValue || p.BrandId == request.BrandId) &&
             (!request.MinPrice.HasValue || p.Price >= request.MinPrice) &&
             (!request.MaxPrice.HasValue || p.Price <= request.MaxPrice) &&
+            (!request.InStockOnly || p.StockQuantity > 0) &&
             (string.IsNullOrEmpty(request.SearchQuery) || p.Name.Contains(request.SearchQuery) || (p.Description != null && p.Description.Contains(request.SearchQuery)));
 
-        var allProducts = await _productRepo.FindAsync(predicate, ct);
-        var sortedProducts = request.SortBy switch
+        var (products, totalCount) = await _productRepo.GetPagedAsync(predicate, query => request.SortBy switch
         {
-            "price_asc" => allProducts.OrderBy(p => p.Price),
-            "price_desc" => allProducts.OrderByDescending(p => p.Price),
-            "newest" => allProducts.OrderByDescending(p => p.CreatedAt),
-            "name" => allProducts.OrderBy(p => p.Name),
-            _ => allProducts.OrderByDescending(p => p.StockQuantity > 0).ThenByDescending(p => p.AverageRating)
-        };
-
-        var totalCount = sortedProducts.Count();
-        var pagedProducts = sortedProducts
-            .Skip((request.Page - 1) * request.PageSize)
-            .Take(request.PageSize)
-            .Select(MapToListDto)
-            .ToList();
-
-        var response = new PagedResponse<ProductListDto>
-        {
-            Data = pagedProducts,
-            PageNumber = request.Page,
-            PageSize = request.PageSize,
-            TotalPages = (int)Math.Ceiling(totalCount / (double)request.PageSize),
-            TotalRecords = totalCount
-        };
+            "price_asc" => query.OrderBy(p => p.Price),
+            "price_desc" => query.OrderByDescending(p => p.Price),
+            "newest" => query.OrderByDescending(p => p.CreatedAt),
+            "name" => query.OrderBy(p => p.Name),
+            _ => query.OrderByDescending(p => p.StockQuantity > 0).ThenByDescending(p => p.AverageRating)
+        }, request.Page, request.PageSize, ct);
+        var pagedProducts = products.Select(MapToListDto).ToList();
+        var response = PagedResponse<ProductListDto>.Create(pagedProducts, totalCount, request.Page, request.PageSize);
 
         await _cache.SetAsync(cacheKey, response, TimeSpan.FromMinutes(5), ct);
         return ApiResponse<PagedResponse<ProductListDto>>.SuccessResponse(response);
@@ -167,13 +160,16 @@ public partial class ProductService : IProductService
 
     public async Task<ApiResponse<List<ProductDto>>> GetFeaturedProductsAsync(int count = 10, CancellationToken ct = default)
     {
+        count = Math.Clamp(count, 1, 100);
         var cacheKey = $"featured_products_{count}";
         var cached = await _cache.GetAsync<List<ProductDto>>(cacheKey, ct);
         if (cached is not null)
             return ApiResponse<List<ProductDto>>.SuccessResponse(cached);
 
-        var products = await _productRepo.FindAsync(p => p.IsActive && p.IsFeatured, ct);
-        var result = products.Take(count).Select(MapToDto).ToList();
+        var (products, _) = await _productRepo.GetPagedAsync(
+            p => p.IsActive && p.IsFeatured,
+            query => query.OrderByDescending(p => p.AverageRating), 1, count, ct);
+        var result = products.Select(MapToDto).ToList();
 
         await _cache.SetAsync(cacheKey, result, TimeSpan.FromHours(1), ct);
         return ApiResponse<List<ProductDto>>.SuccessResponse(result);
@@ -181,45 +177,42 @@ public partial class ProductService : IProductService
 
     public async Task<ApiResponse<List<ProductDto>>> GetNewArrivalsAsync(int count = 10, CancellationToken ct = default)
     {
-        var products = await _productRepo.FindAsync(p => p.IsActive, ct);
-        var result = products.OrderByDescending(p => p.CreatedAt).Take(count).Select(MapToDto).ToList();
+        count = Math.Clamp(count, 1, 100);
+        var (products, _) = await _productRepo.GetPagedAsync(
+            p => p.IsActive, query => query.OrderByDescending(p => p.CreatedAt), 1, count, ct);
+        var result = products.Select(MapToDto).ToList();
         return ApiResponse<List<ProductDto>>.SuccessResponse(result);
     }
 
     public async Task<ApiResponse<List<ProductDto>>> GetBestSellersAsync(int count = 10, CancellationToken ct = default)
     {
-        var products = await _productRepo.FindAsync(p => p.IsActive, ct);
-        var result = products.OrderByDescending(p => p.ReviewCount).ThenByDescending(p => p.AverageRating).Take(count).Select(MapToDto).ToList();
+        count = Math.Clamp(count, 1, 100);
+        var (products, _) = await _productRepo.GetPagedAsync(
+            p => p.IsActive,
+            query => query.OrderByDescending(p => p.ReviewCount).ThenByDescending(p => p.AverageRating), 1, count, ct);
+        var result = products.Select(MapToDto).ToList();
         return ApiResponse<List<ProductDto>>.SuccessResponse(result);
     }
 
     public async Task<ApiResponse<PagedResponse<ProductListDto>>> GetByCategoryAsync(Guid categoryId, int page, int pageSize, CancellationToken ct = default)
     {
-        var products = await _productRepo.FindAsync(p => p.IsActive && p.CategoryId == categoryId, ct);
-        var paged = products.Skip((page - 1) * pageSize).Take(pageSize).Select(MapToListDto).ToList();
-        var response = new PagedResponse<ProductListDto>
-        {
-            Data = paged,
-            PageNumber = page,
-            PageSize = pageSize,
-            TotalPages = (int)Math.Ceiling(products.Count() / (double)pageSize),
-            TotalRecords = products.Count()
-        };
+        if (page is < 1 or > 1_000_000 || pageSize is < 1 or > 100)
+            return ApiResponse<PagedResponse<ProductListDto>>.FailResponse("Invalid pagination.", 400);
+        var (products, totalCount) = await _productRepo.GetPagedAsync(
+            p => p.IsActive && p.CategoryId == categoryId,
+            query => query.OrderByDescending(p => p.CreatedAt), page, pageSize, ct);
+        var response = PagedResponse<ProductListDto>.Create(products.Select(MapToListDto).ToList(), totalCount, page, pageSize);
         return ApiResponse<PagedResponse<ProductListDto>>.SuccessResponse(response);
     }
 
     public async Task<ApiResponse<PagedResponse<ProductListDto>>> GetByBrandAsync(Guid brandId, int page, int pageSize, CancellationToken ct = default)
     {
-        var products = await _productRepo.FindAsync(p => p.IsActive && p.BrandId == brandId, ct);
-        var paged = products.Skip((page - 1) * pageSize).Take(pageSize).Select(MapToListDto).ToList();
-        var response = new PagedResponse<ProductListDto>
-        {
-            Data = paged,
-            PageNumber = page,
-            PageSize = pageSize,
-            TotalPages = (int)Math.Ceiling(products.Count() / (double)pageSize),
-            TotalRecords = products.Count()
-        };
+        if (page is < 1 or > 1_000_000 || pageSize is < 1 or > 100)
+            return ApiResponse<PagedResponse<ProductListDto>>.FailResponse("Invalid pagination.", 400);
+        var (products, totalCount) = await _productRepo.GetPagedAsync(
+            p => p.IsActive && p.BrandId == brandId,
+            query => query.OrderByDescending(p => p.CreatedAt), page, pageSize, ct);
+        var response = PagedResponse<ProductListDto>.Create(products.Select(MapToListDto).ToList(), totalCount, page, pageSize);
         return ApiResponse<PagedResponse<ProductListDto>>.SuccessResponse(response);
     }
 
@@ -263,3 +256,4 @@ public partial class ProductService : IProductService
             .Replace(".", "");
     }
 }
+using Microsoft.Extensions.Logging;
