@@ -2,6 +2,33 @@ namespace Ecommerce.Application.Extensions;
 
 public static class CollectionExtensions
 {
+    public static IEnumerable<T> WhereIf<T>(this IEnumerable<T> source, bool condition, Func<T, bool> predicate)
+    {
+        return condition ? source.Where(predicate) : source;
+    }
+
+    public static IEnumerable<T> WhereIf<T>(this IEnumerable<T> source, bool condition, Func<T, int, bool> predicate)
+    {
+        return condition ? source.Where(predicate) : source;
+    }
+
+    public static IEnumerable<T> OrderOrDefault<T, TKey>(this IEnumerable<T> source, Func<T, TKey> keySelector, bool descending)
+    {
+        return descending ? source.OrderByDescending(keySelector) : source.OrderBy(keySelector);
+    }
+
+    public static PagedResult<T> ToPagedResult<T>(this IEnumerable<T> source, int totalCount, int page, int pageSize) where T : class
+    {
+        return new PagedResult<T>
+        {
+            Items = source.ToList(),
+            TotalCount = totalCount,
+            Page = page,
+            PageSize = pageSize,
+            TotalPages = pageSize > 0 ? (int)Math.Ceiling(totalCount / (double)pageSize) : 0
+        };
+    }
+
     public static PagedResult<T> ToPagedList<T>(this IEnumerable<T> source, int page, int pageSize) where T : class
     {
         var items = source.ToList();
@@ -50,6 +77,11 @@ public static class CollectionExtensions
         return source.Skip((page - 1) * pageSize).Take(pageSize);
     }
 
+    public static List<T> Page<T>(this IList<T> source, int page, int pageSize)
+    {
+        return source.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+    }
+
     public static IEnumerable<(T First, T Second)> Pairwise<T>(this IEnumerable<T> source)
     {
         using var enumerator = source.GetEnumerator();
@@ -90,4 +122,6 @@ public class PagedResult<T> where T : class
     public int TotalPages { get; set; }
     public bool HasPreviousPage => Page > 1;
     public bool HasNextPage => Page < TotalPages;
+    public bool HasPrevious => HasPreviousPage;
+    public bool HasNext => HasNextPage;
 }

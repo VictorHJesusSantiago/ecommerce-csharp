@@ -36,10 +36,19 @@ public class AddToCartRequest
 
 public class UpdateCartItemRequest
 {
+    public Guid CartItemId { get; set; }
     public int Quantity { get; set; }
 }
 
 public class ApplyCouponRequest
 {
     public string CouponCode { get; set; } = string.Empty;
+}
+
+public class ApplyCouponResponse
+{
+    public bool Success { get; set; }
+    public string? Message { get; set; }
+    public decimal DiscountAmount { get; set; }
+    public string? CouponCode { get; set; }
 }
