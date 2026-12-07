@@ -1,15 +1,25 @@
-#!/bin/bash
-set -e
+#!/usr/bin/env bash
+set -euo pipefail
 
-echo "Running database backup..."
+container="${SQLSERVER_CONTAINER:-ecommerce-sqlserver}"
+database="${SQLSERVER_DATABASE:-EcommerceDb}"
+backup_dir="${BACKUP_DIR:-./backups}"
+timestamp="$(date +%Y%m%d_%H%M%S)"
+backup_name="ecommerce_backup_${timestamp}.bak"
+container_path="/var/opt/mssql/${backup_name}"
 
-BACKUP_DIR="./backups"
-TIMESTAMP=$(date +%Y%m%d_%H%M%S)
-BACKUP_FILE="$BACKUP_DIR/ecommerce_backup_$TIMESTAMP.sql"
+if [[ ! "${database}" =~ ^[A-Za-z0-9_-]+$ ]]; then
+  echo "SQLSERVER_DATABASE must contain only letters, digits, hyphens, or underscores." >&2
+  exit 1
+fi
 
-mkdir -p "$BACKUP_DIR"
+mkdir -p -- "${backup_dir}"
+sql_command="BACKUP DATABASE [${database}] TO DISK = N'${container_path}' WITH COPY_ONLY, COMPRESSION, INIT;"
 
-echo "Creating backup: $BACKUP_FILE"
-docker exec postgres pg_dump -U ecommerce_user ecommerce > "$BACKUP_FILE"
+docker exec "${container}" /bin/bash -c \
+  'export SQLCMDPASSWORD="$MSSQL_SA_PASSWORD"; exec /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q "$1"' \
+  _ "${sql_command}"
 
-echo "Backup completed: $BACKUP_FILE"
+docker cp "${container}:${container_path}" "${backup_dir}/${backup_name}"
+docker exec "${container}" rm -f -- "${container_path}"
+echo "Backup completed: ${backup_dir}/${backup_name}"
