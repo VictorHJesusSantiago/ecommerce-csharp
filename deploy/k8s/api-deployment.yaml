@@ -34,6 +34,11 @@ spec:
             secretKeyRef:
               name: ecommerce-secrets
               key: jwt-secret-key
+        - name: Cors__AllowedOrigins__0
+          valueFrom:
+            secretKeyRef:
+              name: ecommerce-secrets
+              key: cors-allowed-origin
         - name: Redis__ConnectionString
           valueFrom:
             secretKeyRef:
