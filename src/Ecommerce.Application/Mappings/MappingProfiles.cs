@@ -1,7 +1,6 @@
 using Ecommerce.Application.DTOs.Order;
 using Ecommerce.Application.DTOs.Product;
 using Ecommerce.Application.DTOs.User;
-using Ecommerce.Application.DTOs.Catalog;
 using Ecommerce.Application.DTOs.Cart;
 using Ecommerce.Application.DTOs.Payment;
 using Ecommerce.Application.DTOs.Review;
@@ -18,6 +17,16 @@ using Ecommerce.Domain.Entities.Inventory;
 using Ecommerce.Domain.Entities.Notification;
 using Ecommerce.Domain.Entities.Cms;
 using Ecommerce.Domain.Entities.Shipping;
+using BrandDto = Ecommerce.Application.DTOs.Catalog.BrandDto;
+using CategoryDto = Ecommerce.Application.Validators.Catalog.CategoryDto;
+using CreateCategoryRequest = Ecommerce.Application.Validators.Catalog.CreateCategoryRequest;
+using UpdateCategoryRequest = Ecommerce.Application.Validators.Catalog.UpdateCategoryRequest;
+using UserAddressDto = Ecommerce.Application.Validators.User.UserAddressDto;
+using UserActivityDto = Ecommerce.Application.Validators.User.UserActivityDto;
+using WishlistDto = Ecommerce.Application.Validators.User.WishlistDto;
+using WishlistItemDto = Ecommerce.Application.Validators.User.WishlistItemDto;
+using CouponDto = Ecommerce.Application.DTOs.Marketing.CouponDto;
+using NewsletterSubscriberDto = Ecommerce.Application.DTOs.Marketing.NewsletterSubscriberDto;
 
 namespace Ecommerce.Application.Mappings;
 

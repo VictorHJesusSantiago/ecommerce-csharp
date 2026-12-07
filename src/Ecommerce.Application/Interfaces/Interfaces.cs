@@ -10,6 +10,11 @@ using Ecommerce.Application.DTOs.CMS;
 using Ecommerce.Application.DTOs.Search;
 using Ecommerce.Application.DTOs.Report;
 using Ecommerce.Application.Wrappers;
+using System.Linq.Expressions;
+using CategoryDto = Ecommerce.Application.Validators.Catalog.CategoryDto;
+using CreateCategoryRequest = Ecommerce.Application.Validators.Catalog.CreateCategoryRequest;
+using UpdateCategoryRequest = Ecommerce.Application.Validators.Catalog.UpdateCategoryRequest;
+using CouponDto = Ecommerce.Application.DTOs.Marketing.CouponDto;
 
 namespace Ecommerce.Application.Interfaces;
 
@@ -29,6 +34,58 @@ public interface IProductService
     Task<ApiResponse<PagedResponse<ProductListDto>>> GetByBrandAsync(Guid brandId, int page, int pageSize, CancellationToken ct = default);
 }
 
+// Application-facing persistence contracts keep use cases independent of Infrastructure.
+public interface IProductRepository
+{
+    Task<Ecommerce.Domain.Entities.Catalog.Product?> GetByIdAsync(Guid id, CancellationToken ct = default);
+    Task<Ecommerce.Domain.Entities.Catalog.Product?> GetBySlugAsync(string slug, CancellationToken ct = default);
+    Task<Ecommerce.Domain.Entities.Catalog.Product> AddAsync(Ecommerce.Domain.Entities.Catalog.Product entity, CancellationToken ct = default);
+    Task UpdateAsync(Ecommerce.Domain.Entities.Catalog.Product entity, CancellationToken ct = default);
+    Task<(IReadOnlyList<Ecommerce.Domain.Entities.Catalog.Product> Items, int TotalCount)> GetPagedAsync(
+        Expression<Func<Ecommerce.Domain.Entities.Catalog.Product, bool>> predicate,
+        Func<IQueryable<Ecommerce.Domain.Entities.Catalog.Product>, IOrderedQueryable<Ecommerce.Domain.Entities.Catalog.Product>> orderBy,
+        int page, int pageSize, CancellationToken ct = default);
+}
+
+public interface ICategoryRepository
+{
+    Task<Ecommerce.Domain.Entities.Catalog.Category?> GetByIdAsync(Guid id, CancellationToken ct = default);
+    Task<Ecommerce.Domain.Entities.Catalog.Category?> GetBySlugAsync(string slug, CancellationToken ct = default);
+    Task<IReadOnlyList<Ecommerce.Domain.Entities.Catalog.Category>> FindAsync(Expression<Func<Ecommerce.Domain.Entities.Catalog.Category, bool>> predicate, CancellationToken ct = default);
+    Task<Ecommerce.Domain.Entities.Catalog.Category> AddAsync(Ecommerce.Domain.Entities.Catalog.Category entity, CancellationToken ct = default);
+    Task UpdateAsync(Ecommerce.Domain.Entities.Catalog.Category entity, CancellationToken ct = default);
+}
+
+public interface ICartRepository
+{
+    Task<Ecommerce.Domain.Entities.Ordering.ShoppingCart?> GetByUserIdAsync(Guid userId, CancellationToken ct = default);
+    Task<Ecommerce.Domain.Entities.Ordering.ShoppingCart?> GetBySessionIdAsync(string sessionId, CancellationToken ct = default);
+    Task<Ecommerce.Domain.Entities.Ordering.ShoppingCart> AddAsync(Ecommerce.Domain.Entities.Ordering.ShoppingCart entity, CancellationToken ct = default);
+    Task UpdateAsync(Ecommerce.Domain.Entities.Ordering.ShoppingCart entity, CancellationToken ct = default);
+}
+
+public interface IOrderRepository
+{
+    Task<Ecommerce.Domain.Entities.Ordering.Order?> GetByIdAsync(Guid id, CancellationToken ct = default);
+    Task<Ecommerce.Domain.Entities.Ordering.Order?> GetByOrderNumberAsync(string orderNumber, CancellationToken ct = default);
+    Task<IReadOnlyList<Ecommerce.Domain.Entities.Ordering.Order>> GetByUserIdAsync(Guid userId, CancellationToken ct = default);
+    Task<IReadOnlyList<Ecommerce.Domain.Entities.Ordering.Order>> FindAsync(Expression<Func<Ecommerce.Domain.Entities.Ordering.Order, bool>> predicate, CancellationToken ct = default);
+    Task<(IReadOnlyList<Ecommerce.Domain.Entities.Ordering.Order> Items, int TotalCount)> GetPagedAsync(
+        Expression<Func<Ecommerce.Domain.Entities.Ordering.Order, bool>> predicate,
+        Func<IQueryable<Ecommerce.Domain.Entities.Ordering.Order>, IOrderedQueryable<Ecommerce.Domain.Entities.Ordering.Order>> orderBy,
+        int page, int pageSize, CancellationToken ct = default);
+    Task<Ecommerce.Domain.Entities.Ordering.Order> AddAsync(Ecommerce.Domain.Entities.Ordering.Order entity, CancellationToken ct = default);
+    Task UpdateAsync(Ecommerce.Domain.Entities.Ordering.Order entity, CancellationToken ct = default);
+}
+
+public interface IReviewRepository
+{
+    Task<Ecommerce.Domain.Entities.Catalog.ProductReview?> GetByIdAsync(Guid id, CancellationToken ct = default);
+    Task<IReadOnlyList<Ecommerce.Domain.Entities.Catalog.ProductReview>> FindAsync(Expression<Func<Ecommerce.Domain.Entities.Catalog.ProductReview, bool>> predicate, CancellationToken ct = default);
+    Task<Ecommerce.Domain.Entities.Catalog.ProductReview> AddAsync(Ecommerce.Domain.Entities.Catalog.ProductReview entity, CancellationToken ct = default);
+    Task UpdateAsync(Ecommerce.Domain.Entities.Catalog.ProductReview entity, CancellationToken ct = default);
+}
+
 public interface ICategoryService
 {
     Task<ApiResponse<List<CategoryDto>>> GetActiveCategoriesAsync(CancellationToken ct = default);
@@ -45,7 +102,9 @@ public interface ICartService
     Task<ApiResponse<CartDto>> GetCartAsync(Guid? userId, string? sessionId, CancellationToken ct = default);
     Task<ApiResponse<CartDto>> AddToCartAsync(Guid? userId, string? sessionId, AddToCartRequest request, CancellationToken ct = default);
     Task<ApiResponse<CartDto>> UpdateCartItemAsync(Guid? userId, string? sessionId, Guid productId, UpdateCartItemRequest request, string? variantId = null, CancellationToken cancellationToken = default);
+    Task<ApiResponse<CartDto>> UpdateCartItemByIdAsync(Guid? userId, string? sessionId, Guid cartItemId, UpdateCartItemRequest request, CancellationToken ct = default);
     Task<ApiResponse<CartDto>> RemoveFromCartAsync(Guid? userId, string? sessionId, Guid productId, string? variantId = null, CancellationToken cancellationToken = default);
+    Task<ApiResponse<CartDto>> RemoveCartItemByIdAsync(Guid? userId, string? sessionId, Guid cartItemId, CancellationToken ct = default);
     Task<ApiResponse<CartDto>> ClearCartAsync(Guid? userId, string? sessionId, CancellationToken cancellationToken = default);
     Task<ApiResponse<CartDto>> ApplyCouponAsync(Guid? userId, string? sessionId, string couponCode, CancellationToken cancellationToken = default);
     Task<ApiResponse<int>> GetCartItemCountAsync(Guid? userId, string? sessionId, CancellationToken ct = default);
@@ -102,11 +161,4 @@ public interface INotificationService
     Task SendPasswordResetAsync(string email, string resetToken, CancellationToken ct = default);
     Task SendLowStockAlertAsync(Guid productId, int currentStock, CancellationToken ct = default);
     Task SendShippingConfirmationAsync(Guid orderId, string trackingNumber, CancellationToken ct = default);
-}
-
-public interface IExportService
-{
-    byte[] ExportOrdersToCsv(List<OrderDto> orders);
-    byte[] ExportProductsToCsv(List<ProductListDto> products);
-    string ExportToJson(object data);
 }
