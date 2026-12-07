@@ -76,7 +76,6 @@ public record Result<T>
         return Result<TOut>.Failure(Error ?? "Unknown error", StatusCode ?? 500);
     }
 }
-
 public record Result
 {
     public bool IsSuccess { get; init; }
@@ -124,81 +123,5 @@ public class PaginatedList<T>
             Page = page,
             PageSize = pageSize
         };
-    }
-}
-
-public class Guard
-{
-    public static void AgainstNegative(decimal value, string parameterName)
-    {
-        if (value < 0)
-            throw new ArgumentException($"{parameterName} cannot be negative.", parameterName);
-    }
-
-    public static void AgainstNegativeOrZero(decimal value, string parameterName)
-    {
-        if (value <= 0)
-            throw new ArgumentException($"{parameterName} must be greater than zero.", parameterName);
-    }
-
-    public static void AgainstNegative(int value, string parameterName)
-    {
-        if (value < 0)
-            throw new ArgumentException($"{parameterName} cannot be negative.", parameterName);
-    }
-
-    public static void AgainstNegativeOrZero(int value, string parameterName)
-    {
-        if (value <= 0)
-            throw new ArgumentException($"{parameterName} must be greater than zero.", parameterName);
-    }
-
-    public static void AgainstEmpty(string value, string parameterName)
-    {
-        if (string.IsNullOrWhiteSpace(value))
-            throw new ArgumentException($"{parameterName} cannot be empty.", parameterName);
-    }
-
-    public static void AgainstMaxLength(string value, int maxLength, string parameterName)
-    {
-        if (!string.IsNullOrEmpty(value) && value.Length > maxLength)
-            throw new ArgumentException($"{parameterName} cannot exceed {maxLength} characters.", parameterName);
-    }
-
-    public static void AgainstNullOrDefault<T>(T? value, string parameterName) where T : struct
-    {
-        if (!value.HasValue)
-            throw new ArgumentNullException(parameterName);
-    }
-
-    public static void AgainstNull<T>(T? value, string parameterName) where T : class
-    {
-        if (value is null)
-            throw new ArgumentNullException(parameterName);
-    }
-
-    public static void AgainstInvalidEmail(string email, string parameterName)
-    {
-        if (string.IsNullOrWhiteSpace(email) || !email.IsValidEmail())
-            throw new ArgumentException($"{parameterName} is not a valid email address.", parameterName);
-    }
-
-    public static void AgainstOutOfRange(int value, int min, int max, string parameterName)
-    {
-        if (value < min || value > max)
-            throw new ArgumentOutOfRangeException(parameterName, $"{parameterName} must be between {min} and {max}.");
-    }
-
-    public static void AgainstOutOfRange(decimal value, decimal min, decimal max, string parameterName)
-    {
-        if (value < min || value > max)
-            throw new ArgumentOutOfRangeException(parameterName, $"{parameterName} must be between {min} and {max}.");
-    }
-
-    public static void AgainstDuplicate<T, TKey>(IEnumerable<T> items, Func<T, TKey> keySelector, string message)
-    {
-        var duplicates = items.GroupBy(keySelector).Where(g => g.Count() > 1);
-        if (duplicates.Any())
-            throw new InvalidOperationException(message);
     }
 }

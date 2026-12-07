@@ -1,5 +1,6 @@
 using MediatR;
 using FluentValidation;
+using Microsoft.Extensions.Logging;
 
 namespace Ecommerce.Application.Behaviors;
 
@@ -131,3 +132,4 @@ public class CachingBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, 
         return await next();
     }
 }
+using Microsoft.Extensions.Logging;
