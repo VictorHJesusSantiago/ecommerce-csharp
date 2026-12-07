@@ -1,6 +1,8 @@
 using Ecommerce.Application.DTOs.Order;
+using Microsoft.Extensions.Logging;
 using Ecommerce.Application.Wrappers;
 using Ecommerce.Application.Interfaces;
+using Ecommerce.Application.Validators.Catalog;
 
 namespace Ecommerce.Application.Services;
 
@@ -107,3 +109,4 @@ public class CategoryService : ICategoryService
         ProductCount = c.Products?.Count ?? 0
     };
 }
+using Microsoft.Extensions.Logging;
