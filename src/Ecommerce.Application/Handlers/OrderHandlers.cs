@@ -69,16 +69,8 @@ public class GetOrderStatsHandler : IRequestHandler<GetOrderStatsQuery, ApiRespo
 {
     private readonly IOrderService _orderService;
     public GetOrderStatsHandler(IOrderService orderService) => _orderService = orderService;
-    public async Task<ApiResponse<OrderStatsDto>> Handle(GetOrderStatsQuery request, CancellationToken ct)
-    {
-        var result = await _orderService.GetOrdersAsync(request.SearchRequest, ct);
-        return ApiResponse<OrderStatsDto>.SuccessResponse(new OrderStatsDto
-        {
-            TotalOrders = result.Data?.TotalRecords ?? 0,
-            TotalRevenue = result.Data?.Data?.Sum(o => o.TotalAmount) ?? 0,
-            AverageOrderValue = result.Data?.Data?.Any() == true ? result.Data.Data.Average(o => o.TotalAmount) : 0
-        });
-    }
+    public Task<ApiResponse<OrderStatsDto>> Handle(GetOrderStatsQuery request, CancellationToken ct) =>
+        Task.FromResult(ApiResponse<OrderStatsDto>.FailResponse("Order statistics are not configured.", 501));
 }
 
 public class PlaceOrderCommand : IRequest<ApiResponse<OrderDto>>

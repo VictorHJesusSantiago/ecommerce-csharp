@@ -12,94 +12,55 @@ using Ecommerce.Application.DTOs.CMS;
 using Ecommerce.Application.DTOs.Report;
 using Ecommerce.Application.DTOs.Search;
 using Ecommerce.Application.Wrappers;
+using InventoryReportDto = Ecommerce.Application.DTOs.Inventory.InventoryReportDto;
 
 namespace Ecommerce.Application.Handlers;
 
 public class GetWarehousesHandler : IRequestHandler<GetWarehousesQuery, ApiResponse<List<WarehouseDto>>>
 {
-    public async Task<ApiResponse<List<WarehouseDto>>> Handle(GetWarehousesQuery request, CancellationToken ct)
+    public Task<ApiResponse<List<WarehouseDto>>> Handle(GetWarehousesQuery request, CancellationToken ct)
     {
-        return ApiResponse<List<WarehouseDto>>.SuccessResponse([]);
+        return Task.FromResult(ApiResponse<List<WarehouseDto>>.FailResponse("Warehouse lookup is not configured.", 501));
     }
 }
 
 public class GetWarehouseByIdHandler : IRequestHandler<GetWarehouseByIdQuery, ApiResponse<WarehouseDto>>
 {
-    public async Task<ApiResponse<WarehouseDto>> Handle(GetWarehouseByIdQuery request, CancellationToken ct)
+    public Task<ApiResponse<WarehouseDto>> Handle(GetWarehouseByIdQuery request, CancellationToken ct)
     {
-        return ApiResponse<WarehouseDto>.SuccessResponse(new WarehouseDto
-        {
-            Id = request.Id,
-            Name = "Main Warehouse",
-            Code = "WH-001",
-            City = "New York",
-            Country = "United States",
-            IsActive = true,
-            TotalCapacity = 10000,
-            CurrentUtilization = 6500
-        });
+        return Task.FromResult(ApiResponse<WarehouseDto>.FailResponse("Warehouse lookup is not configured.", 501));
     }
 }
 
 public class AdjustStockHandler : IRequestHandler<AdjustStockCommand, ApiResponse<InventoryMovementDto>>
 {
-    public async Task<ApiResponse<InventoryMovementDto>> Handle(AdjustStockCommand request, CancellationToken ct)
+    public Task<ApiResponse<InventoryMovementDto>> Handle(AdjustStockCommand request, CancellationToken ct)
     {
-        return ApiResponse<InventoryMovementDto>.SuccessResponse(new InventoryMovementDto
-        {
-            Id = Guid.NewGuid(),
-            ProductId = request.Request.ProductId,
-            DestinationWarehouseId = request.Request.WarehouseId,
-            Quantity = request.Request.Quantity,
-            MovementType = request.Request.Quantity > 0 ? "Adjustment" : "Reduction",
-            Reference = request.Request.Reference,
-            Notes = request.Request.Reason,
-            CreatedAt = DateTime.UtcNow
-        });
+        return Task.FromResult(ApiResponse<InventoryMovementDto>.FailResponse("Stock adjustments are not configured.", 501));
     }
 }
 
 public class TransferStockHandler : IRequestHandler<TransferStockCommand, ApiResponse<InventoryMovementDto>>
 {
-    public async Task<ApiResponse<InventoryMovementDto>> Handle(TransferStockCommand request, CancellationToken ct)
+    public Task<ApiResponse<InventoryMovementDto>> Handle(TransferStockCommand request, CancellationToken ct)
     {
-        return ApiResponse<InventoryMovementDto>.SuccessResponse(new InventoryMovementDto
-        {
-            Id = Guid.NewGuid(),
-            ProductId = request.Request.ProductId,
-            SourceWarehouseId = request.Request.SourceWarehouseId,
-            DestinationWarehouseId = request.Request.DestinationWarehouseId,
-            Quantity = request.Request.Quantity,
-            MovementType = "Transfer",
-            Notes = request.Request.Notes,
-            CreatedAt = DateTime.UtcNow
-        });
+        return Task.FromResult(ApiResponse<InventoryMovementDto>.FailResponse("Stock transfers are not configured.", 501));
     }
 }
 
 public class GetInventoryReportHandler : IRequestHandler<GetInventoryReportQuery, ApiResponse<InventoryReportDto>>
 {
-    public async Task<ApiResponse<InventoryReportDto>> Handle(GetInventoryReportQuery request, CancellationToken ct)
+    public Task<ApiResponse<InventoryReportDto>> Handle(GetInventoryReportQuery request, CancellationToken ct)
     {
-        return ApiResponse<InventoryReportDto>.SuccessResponse(new InventoryReportDto
-        {
-            TotalProducts = 500,
-            TotalStockQuantity = 25000,
-            TotalReservedQuantity = 1200,
-            TotalAvailableQuantity = 23800,
-            LowStockProducts = 15,
-            OutOfStockProducts = 5,
-            TotalInventoryValue = 1250000.00m,
-            WarehouseSummaries = []
-        });
+        return Task.FromResult(ApiResponse<InventoryReportDto>.FailResponse("Inventory reporting is not configured.", 501));
     }
 }
 
 public class GetSuppliersHandler : IRequestHandler<GetSuppliersQuery, ApiResponse<List<SupplierDto>>>
 {
-    public async Task<ApiResponse<List<SupplierDto>>> Handle(GetSuppliersQuery request, CancellationToken ct)
+    public Task<ApiResponse<List<SupplierDto>>> Handle(GetSuppliersQuery request, CancellationToken ct)
     {
-        return ApiResponse<List<SupplierDto>>.SuccessResponse([]);
+        return Task.FromResult(ApiResponse<List<SupplierDto>>.FailResponse("Supplier lookup is not configured.", 501));
     }
 }
 
