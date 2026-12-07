@@ -30,6 +30,27 @@ public static class DateTimeExtensions
         return dateTime.ToString("MMM dd, yyyy HH:mm");
     }
 
+    public static string ToFullDateTimeString(this DateTime dateTime)
+    {
+        return dateTime.ToString("MMMM dd, yyyy HH:mm:ss");
+    }
+
+    public static bool IsBusinessDay(this DateTime dateTime)
+    {
+        return dateTime.DayOfWeek is not DayOfWeek.Saturday and not DayOfWeek.Sunday;
+    }
+
+    public static int BusinessDaysUntil(this DateTime start, DateTime end)
+    {
+        var businessDays = 0;
+        for (var date = start.Date; date < end.Date; date = date.AddDays(1))
+        {
+            if (date.IsBusinessDay()) businessDays++;
+        }
+
+        return businessDays;
+    }
+
     public static bool IsToday(this DateTime dateTime)
     {
         return dateTime.Date == DateTime.UtcNow.Date;
@@ -87,9 +108,20 @@ public static class DateTimeExtensions
 
 public static class DecimalExtensions
 {
-    public static string ToCurrencyString(this decimal value, string symbol = "$")
+    public static string ToCurrencyString(this decimal value, string currencyCode = "USD")
     {
-        return $"{symbol}{value:N2}";
+        var cultureName = currencyCode.ToUpperInvariant() switch
+        {
+            "USD" => "en-US",
+            "EUR" => "de-DE",
+            "GBP" => "en-GB",
+            "JPY" => "ja-JP",
+            _ => null
+        };
+
+        return cultureName is null
+            ? $"{value:F2} {currencyCode}"
+            : value.ToString(currencyCode == "JPY" ? "C0" : "C", new System.Globalization.CultureInfo(cultureName));
     }
 
     public static string ToPercentageString(this decimal value)
@@ -101,6 +133,11 @@ public static class DecimalExtensions
     {
         return Math.Round(value, 2);
     }
+
+    public static decimal RoundToTwoDecimals(this decimal value) => Math.Round(value, 2);
+
+    public static decimal ToPercentage(this decimal value, decimal total) =>
+        total == 0 ? 0 : Math.Round(value / total * 100, 2);
 
     public static decimal CeilingToNearest(this decimal value, decimal nearest)
     {

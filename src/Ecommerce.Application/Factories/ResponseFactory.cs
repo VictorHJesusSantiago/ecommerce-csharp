@@ -4,7 +4,6 @@ using Ecommerce.Application.DTOs.User;
 using Ecommerce.Application.DTOs.Cart;
 using Ecommerce.Application.DTOs.Review;
 using Ecommerce.Application.DTOs.Marketing;
-using Ecommerce.Application.DTOs.Catalog;
 using Ecommerce.Application.DTOs.Inventory;
 using Ecommerce.Application.DTOs.Notification;
 using Ecommerce.Application.DTOs.CMS;
@@ -38,14 +37,7 @@ public static class ResponseFactory
 
     public static PagedResponse<T> Paginated<T>(List<T> items, int page, int pageSize, int totalCount) where T : class
     {
-        return new PagedResponse<T>
-        {
-            Data = items,
-            PageNumber = page,
-            PageSize = pageSize,
-            TotalPages = (int)Math.Ceiling(totalCount / (double)pageSize),
-            TotalRecords = totalCount
-        };
+        return PagedResponse<T>.Create(items, totalCount, Math.Max(page, 1), Math.Clamp(pageSize, 1, 100));
     }
 }
 
@@ -128,15 +120,14 @@ public static class CartDtoFactory
     public static CartDto CreateCartWithItems(List<CartItemDto> items)
     {
         var subTotal = items.Sum(i => i.Price * i.Quantity);
-        var tax = Math.Round(subTotal * 0.08m, 2);
         return new CartDto
         {
             Id = Guid.NewGuid(),
             Items = items,
             SubTotal = subTotal,
-            Tax = tax,
-            ShippingCost = subTotal >= 50 ? 0 : 9.99m,
-            Total = subTotal + tax
+            Tax = 0,
+            ShippingCost = 0,
+            Total = subTotal
         };
     }
 }
