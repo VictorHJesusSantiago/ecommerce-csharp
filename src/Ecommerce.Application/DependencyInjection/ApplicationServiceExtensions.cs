@@ -12,6 +12,12 @@ using Ecommerce.Application.DTOs.CMS;
 using Ecommerce.Application.DTOs.Report;
 using Ecommerce.Application.DTOs.Search;
 using Ecommerce.Application.Wrappers;
+using Ecommerce.Application.Behaviors;
+using Ecommerce.Application.Interfaces;
+using Ecommerce.Application.Services;
+using MediatR;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Ecommerce.Application.DependencyInjection;
 
@@ -28,13 +34,6 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ICartService, CartService>();
         services.AddScoped<IOrderService, OrderService>();
         services.AddScoped<IReviewService, ReviewService>();
-        services.AddScoped<ICouponService, CouponService>();
-        services.AddScoped<IInventoryService, InventoryService>();
-        services.AddScoped<INotificationService, NotificationService>();
-        services.AddScoped<IExportService, ExportService>();
-        services.AddScoped<IShippingCalculatorService, ShippingCalculatorService>();
-        services.AddScoped<ICurrencyConversionService, CurrencyConversionService>();
-        services.AddScoped<IIdempotencyService, IdempotencyService>();
 
         services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
         services.AddTransient(typeof(IPipelineBehavior<,>), typeof(LoggingBehavior<,>));

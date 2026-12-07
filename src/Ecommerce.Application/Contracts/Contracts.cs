@@ -1,5 +1,7 @@
 using Ecommerce.Application.Common;
 using Ecommerce.Application.DTOs.Catalog;
+using Ecommerce.Application.DTOs.Cart;
+using Ecommerce.Application.DTOs.Shipping;
 
 namespace Ecommerce.Application.Contracts;
 
@@ -33,9 +35,9 @@ public interface IFileStorageService
 
 public interface IShippingCalculatorService
 {
-    decimal CalculateShippingCost(decimal subtotal, decimal weight, string destination);
-    int GetEstimatedDeliveryDays(string method, string destination);
-    bool IsEligibleForFreeShipping(decimal subtotal);
+    Task<ShippingCalculationResult> CalculateShippingAsync(CalculateShippingRequest request, CancellationToken cancellationToken = default);
+    Task<ShippingRateDto?> GetShippingRateAsync(string carrier, string serviceLevel, decimal weight, string countryCode);
+    Task<List<ShippingCarrierDto>> GetAvailableCarriersAsync(string countryCode);
 }
 
 public interface IExchangeRateService
