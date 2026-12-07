@@ -1,44 +1,46 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Ecommerce.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
+[Authorize(Roles = "Admin,Manager")]
 public class InventoryController : ControllerBase
 {
     [HttpGet("stock/{productId:guid}")]
     public IActionResult GetStock(Guid productId)
     {
-        return Ok(new { productId, quantity = 0 });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Inventory lookup is not configured.");
     }
 
     [HttpPost("stock/check")]
     public IActionResult CheckStock([FromBody] object request)
     {
-        return Ok(new { available = true });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Stock checks are not configured.");
     }
 
     [HttpGet("warehouses")]
     public IActionResult GetWarehouses()
     {
-        return Ok(new { warehouses = new object[] { } });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Warehouse lookup is not configured.");
     }
 
     [HttpGet("warehouses/{id:guid}")]
     public IActionResult GetWarehouse(Guid id)
     {
-        return Ok(new { id });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Warehouse lookup is not configured.");
     }
 
     [HttpPost("stock/adjust")]
     public IActionResult AdjustStock([FromBody] object request)
     {
-        return Ok(new { adjusted = true });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Stock adjustment is not configured.");
     }
 
     [HttpPost("stock/transfer")]
     public IActionResult TransferStock([FromBody] object request)
     {
-        return Ok(new { transferred = true });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Stock transfer is not configured.");
     }
 }

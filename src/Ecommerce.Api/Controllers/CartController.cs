@@ -9,30 +9,30 @@ public class CartController : ControllerBase
     [HttpGet]
     public IActionResult GetCart()
     {
-        return Ok(new { items = new object[] { } });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Cart operations are not configured.");
     }
 
     [HttpPost("items")]
     public IActionResult AddToCart([FromBody] object request)
     {
-        return Ok(new { added = true });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Cart operations are not configured.");
     }
 
     [HttpPut("items/{itemId:guid}")]
     public IActionResult UpdateCartItem(Guid itemId, [FromBody] object request)
     {
-        return Ok(new { itemId, updated = true });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Cart operations are not configured.");
     }
 
     [HttpDelete("items/{itemId:guid}")]
     public IActionResult RemoveFromCart(Guid itemId)
     {
-        return Ok(new { itemId, removed = true });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Cart operations are not configured.");
     }
 
     [HttpPost("clear")]
     public IActionResult ClearCart()
     {
-        return Ok(new { cleared = true });
+        return Problem(statusCode: StatusCodes.Status501NotImplemented, title: "Cart operations are not configured.");
     }
 }
