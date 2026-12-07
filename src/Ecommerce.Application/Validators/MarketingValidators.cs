@@ -268,3 +268,4 @@ public class DiscountTierDto
     public decimal Value { get; set; }
     public string Value_type { get; set; } = string.Empty;
 }
+using FluentValidation;

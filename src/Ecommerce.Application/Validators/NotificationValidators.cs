@@ -183,3 +183,4 @@ public class NotificationPreferenceDto
     public bool MarketingEmails { get; set; }
     public bool WeeklyDigest { get; set; } = true;
 }
+using FluentValidation;
