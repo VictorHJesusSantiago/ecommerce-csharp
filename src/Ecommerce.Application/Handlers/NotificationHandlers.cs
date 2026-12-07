@@ -17,59 +17,41 @@ namespace Ecommerce.Application.Handlers;
 
 public class GetNotificationByIdHandler : IRequestHandler<GetNotificationByIdQuery, ApiResponse<NotificationDto>>
 {
-    public async Task<ApiResponse<NotificationDto>> Handle(GetNotificationByIdQuery request, CancellationToken ct)
+    public Task<ApiResponse<NotificationDto>> Handle(GetNotificationByIdQuery request, CancellationToken ct)
     {
-        return ApiResponse<NotificationDto>.SuccessResponse(new NotificationDto
-        {
-            Id = request.Id,
-            Title = "Order Shipped",
-            Message = "Your order has been shipped!",
-            Type = "OrderUpdate",
-            IsRead = false,
-            CreatedAt = DateTime.UtcNow
-        });
+        return Task.FromResult(ApiResponse<NotificationDto>.FailResponse("Notification lookup is not configured.", 501));
     }
 }
 
 public class GetUserNotificationsHandler : IRequestHandler<GetUserNotificationsQuery, ApiResponse<List<NotificationDto>>>
 {
-    public async Task<ApiResponse<List<NotificationDto>>> Handle(GetUserNotificationsQuery request, CancellationToken ct)
+    public Task<ApiResponse<List<NotificationDto>>> Handle(GetUserNotificationsQuery request, CancellationToken ct)
     {
-        return ApiResponse<List<NotificationDto>>.SuccessResponse([]);
+        return Task.FromResult(ApiResponse<List<NotificationDto>>.FailResponse("Notification retrieval is not configured.", 501));
     }
 }
 
 public class MarkNotificationAsReadHandler : IRequestHandler<MarkNotificationAsReadCommand, ApiResponse>
 {
-    public async Task<ApiResponse> Handle(MarkNotificationAsReadCommand request, CancellationToken ct)
+    public Task<ApiResponse> Handle(MarkNotificationAsReadCommand request, CancellationToken ct)
     {
-        return ApiResponse.SuccessResponse("Notification marked as read");
+        return Task.FromResult(ApiResponse.FailResponse("Notification updates are not configured.", 501));
     }
 }
 
 public class MarkAllNotificationsAsReadHandler : IRequestHandler<MarkAllNotificationsAsReadCommand, ApiResponse>
 {
-    public async Task<ApiResponse> Handle(MarkAllNotificationsAsReadCommand request, CancellationToken ct)
+    public Task<ApiResponse> Handle(MarkAllNotificationsAsReadCommand request, CancellationToken ct)
     {
-        return ApiResponse.SuccessResponse("All notifications marked as read");
+        return Task.FromResult(ApiResponse.FailResponse("Notification updates are not configured.", 501));
     }
 }
 
 public class SendNotificationHandler : IRequestHandler<SendNotificationCommand, ApiResponse<NotificationDto>>
 {
-    public async Task<ApiResponse<NotificationDto>> Handle(SendNotificationCommand request, CancellationToken ct)
+    public Task<ApiResponse<NotificationDto>> Handle(SendNotificationCommand request, CancellationToken ct)
     {
-        return ApiResponse<NotificationDto>.SuccessResponse(new NotificationDto
-        {
-            Id = Guid.NewGuid(),
-            UserId = request.Request.RecipientId,
-            Title = request.Request.Title,
-            Message = request.Request.Message,
-            Type = request.Request.Type,
-            Link = request.Request.Link,
-            IsRead = false,
-            CreatedAt = DateTime.UtcNow
-        }, "Notification sent successfully");
+        return Task.FromResult(ApiResponse<NotificationDto>.FailResponse("Notification delivery is not configured.", 501));
     }
 }
 

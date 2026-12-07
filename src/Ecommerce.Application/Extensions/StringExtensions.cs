@@ -44,8 +44,15 @@ public static class StringExtensions
 
     public static string Truncate(this string input, int maxLength, string suffix = "...")
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(maxLength);
         if (string.IsNullOrEmpty(input) || input.Length <= maxLength)
             return input ?? string.Empty;
+
+        if (maxLength == 0)
+            return string.Empty;
+
+        if (suffix.Length >= maxLength)
+            return suffix[..maxLength];
 
         return input[..(maxLength - suffix.Length)] + suffix;
     }
@@ -107,5 +114,44 @@ public static class StringExtensions
             < 1073741824 => $"{bytes / 1048576.0:F1} MB",
             _ => $"{bytes / 1073741824.0:F2} GB"
         };
+    }
+
+    public static string RemoveHtmlTags(this string input)
+    {
+        if (string.IsNullOrEmpty(input)) return input;
+        return System.Text.RegularExpressions.Regex.Replace(input, "<.*?>", string.Empty);
+    }
+
+    public static bool IsValidEmail(this string email)
+    {
+        if (string.IsNullOrWhiteSpace(email)) return false;
+
+        try
+        {
+            return new System.Net.Mail.MailAddress(email).Address == email;
+        }
+        catch (FormatException)
+        {
+            return false;
+        }
+    }
+
+    public static string FormatFileSize(this long bytes)
+    {
+        if (bytes < 1024) return $"{bytes} B";
+        if (bytes < 1024 * 1024) return $"{bytes / 1024.0:F1} KB";
+        if (bytes < 1024L * 1024 * 1024) return $"{bytes / (1024.0 * 1024.0):F1} MB";
+        return $"{bytes / (1024.0 * 1024.0 * 1024.0):F2} GB";
+    }
+
+    public static string MaskEmail(this string email)
+    {
+        var separator = email?.IndexOf('@') ?? -1;
+        if (separator < 0) return email;
+
+        var name = email[..separator];
+        var domain = email[(separator + 1)..];
+        if (name.Length <= 2) return $"**@{domain}";
+        return $"{name[0]}{new string('*', name.Length - 2)}{name[^1]}@{domain}";
     }
 }

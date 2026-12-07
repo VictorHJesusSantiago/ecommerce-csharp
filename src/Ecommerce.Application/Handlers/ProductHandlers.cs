@@ -5,7 +5,6 @@ using Ecommerce.Application.DTOs.User;
 using Ecommerce.Application.DTOs.Cart;
 using Ecommerce.Application.DTOs.Review;
 using Ecommerce.Application.DTOs.Marketing;
-using Ecommerce.Application.DTOs.Catalog;
 using Ecommerce.Application.DTOs.Inventory;
 using Ecommerce.Application.DTOs.Notification;
 using Ecommerce.Application.DTOs.CMS;
