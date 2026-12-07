@@ -1,4 +1,5 @@
 using Ecommerce.Application.DTOs.Review;
+using Microsoft.Extensions.Logging;
 using Ecommerce.Application.Wrappers;
 using Ecommerce.Application.Interfaces;
 using Ecommerce.Domain.Entities.Catalog;
@@ -155,3 +156,4 @@ public class ReviewService : IReviewService
         CreatedAt = r.CreatedAt
     };
 }
+using Microsoft.Extensions.Logging;
