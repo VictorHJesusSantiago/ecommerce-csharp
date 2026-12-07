@@ -31,7 +31,7 @@ public class AddToCartHandler : IRequestHandler<AddToCartCommand, ApiResponse<Ca
     public AddToCartHandler(ICartService cartService) => _cartService = cartService;
     public async Task<ApiResponse<CartDto>> Handle(AddToCartCommand request, CancellationToken ct)
     {
-        return await _cartService.AddItemAsync(request.UserId, request.SessionId, request.Request, ct);
+        return await _cartService.AddToCartAsync(request.UserId, request.SessionId, request.Request, ct);
     }
 }
 
@@ -41,7 +41,7 @@ public class UpdateCartItemHandler : IRequestHandler<UpdateCartItemCommand, ApiR
     public UpdateCartItemHandler(ICartService cartService) => _cartService = cartService;
     public async Task<ApiResponse<CartDto>> Handle(UpdateCartItemCommand request, CancellationToken ct)
     {
-        return await _cartService.UpdateItemAsync(request.UserId, request.SessionId, request.Request, ct);
+        return await _cartService.UpdateCartItemByIdAsync(request.UserId, request.SessionId, request.Request.CartItemId, request.Request, ct);
     }
 }
 
@@ -51,7 +51,7 @@ public class RemoveCartItemHandler : IRequestHandler<RemoveCartItemCommand, ApiR
     public RemoveCartItemHandler(ICartService cartService) => _cartService = cartService;
     public async Task<ApiResponse<CartDto>> Handle(RemoveCartItemCommand request, CancellationToken ct)
     {
-        return await _cartService.RemoveItemAsync(request.UserId, request.SessionId, request.CartItemId, ct);
+        return await _cartService.RemoveCartItemByIdAsync(request.UserId, request.SessionId, request.CartItemId, ct);
     }
 }
 
@@ -69,9 +69,9 @@ public class ApplyCouponHandler : IRequestHandler<ApplyCouponCommand, ApiRespons
 {
     private readonly ICartService _cartService;
     public ApplyCouponHandler(ICartService cartService) => _cartService = cartService;
-    public async Task<ApiResponse<ApplyCouponResponse>> Handle(ApplyCouponCommand request, CancellationToken ct)
+    public Task<ApiResponse<ApplyCouponResponse>> Handle(ApplyCouponCommand request, CancellationToken ct)
     {
-        return await _cartService.ApplyCouponAsync(request.UserId, request.SessionId, request.Request, ct);
+        return Task.FromResult(ApiResponse<ApplyCouponResponse>.FailResponse("Coupon validation is not configured.", 501));
     }
 }
 
@@ -113,12 +113,4 @@ public class ApplyCouponCommand : IRequest<ApiResponse<ApplyCouponResponse>>
     public Guid? UserId { get; set; }
     public string? SessionId { get; set; }
     public ApplyCouponRequest Request { get; set; } = null!;
-}
-
-public class ApplyCouponResponse
-{
-    public bool Success { get; set; }
-    public string? Message { get; set; }
-    public decimal DiscountAmount { get; set; }
-    public string? CouponCode { get; set; }
 }

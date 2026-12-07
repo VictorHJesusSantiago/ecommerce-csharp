@@ -1,3 +1,5 @@
+using Ecommerce.Application.Validators.User;
+
 namespace Ecommerce.Application.DTOs.User;
 
 public class UserExtendedDto

@@ -72,8 +72,8 @@ public class RabbitMQSettings
     public bool Enabled { get; set; }
     public string HostName { get; set; } = "localhost";
     public int Port { get; set; } = 5672;
-    public string UserName { get; set; } = "guest";
-    public string Password { get; set; } = "guest";
+    public string UserName { get; set; } = string.Empty;
+    public string Password { get; set; } = string.Empty;
     public string VirtualHost { get; set; } = "/";
 }
 
@@ -92,9 +92,9 @@ public class AppSettings
     public string SupportEmail { get; set; } = "support@ecommerce.com";
     public string SupportPhone { get; set; } = "+1-800-555-0199";
     public string DefaultCurrency { get; set; } = "USD";
-    public decimal DefaultTaxRate { get; set; } = 0.08m;
+    public decimal DefaultTaxRate { get; set; }
     public decimal FreeShippingThreshold { get; set; } = 50.00m;
-    public decimal DefaultShippingCost { get; set; } = 9.99m;
+    public decimal DefaultShippingCost { get; set; }
     public int MaxCartItems { get; set; } = 50;
     public int MinPasswordLength { get; set; } = 8;
     public bool AllowGuestCheckout { get; set; } = true;
