@@ -81,3 +81,4 @@ public class UpdateCategoryRequest
     public int DisplayOrder { get; set; }
     public bool IsActive { get; set; }
 }
+using FluentValidation;

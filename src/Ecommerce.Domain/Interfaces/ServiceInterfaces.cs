@@ -40,16 +40,6 @@ public interface IEventBus
     Task PublishAsync<T>(T @event, CancellationToken cancellationToken = default) where T : class;
 }
 
-public interface IEncryptionService
-{
-    string Encrypt(string plainText);
-    string Decrypt(string cipherText);
-    string HashPassword(string password);
-    bool VerifyPassword(string password, string hash);
-    string GenerateRandomString(int length);
-    string GenerateApiKey();
-}
-
 public interface ICurrentUserService
 {
     Guid? UserId { get; }
@@ -66,13 +56,6 @@ public interface IReportService
     Task<byte[]> GenerateInventoryReportAsync(CancellationToken cancellationToken = default);
     Task<byte[]> GenerateCustomerReportAsync(DateTime fromDate, DateTime toDate, string format = "PDF", CancellationToken cancellationToken = default);
     Task<byte[]> GenerateProductPerformanceReportAsync(DateTime fromDate, DateTime toDate, string format = "PDF", CancellationToken cancellationToken = default);
-}
-
-public interface IExportService
-{
-    Task<string> ExportOrdersToCsvAsync(DateTime fromDate, DateTime toDate, CancellationToken cancellationToken = default);
-    Task<string> ExportProductsToCsvAsync(CancellationToken cancellationToken = default);
-    Task<string> ExportCustomersToCsvAsync(CancellationToken cancellationToken = default);
 }
 
 public interface ICurrencyService
